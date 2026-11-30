@@ -1,191 +1,51 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#b9e6f4">
-  <title>Murmeltier-Berglauf</title>
-  <style>
-    :root { --ink:#263b3a; --green:#376b50; --gold:#f5bd4e; --cream:#fff9e9; }
-    * { box-sizing:border-box }
-    body { margin:0; min-height:100vh; color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:linear-gradient(#bdeafa,#e6f5df 55%,#75996a); }
-    button,select { font:inherit }
-    .wrap { width:min(1040px,100%); margin:auto; padding:16px }
-    header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 auto 12px; flex-wrap:wrap }
-    h1 { margin:0; color:#244f46; font-size:clamp(1.45rem,4vw,2.3rem); text-shadow:0 2px #fff9 }
-    .tag { background:#fff9e9dc; padding:8px 12px; border-radius:999px; font-weight:700; box-shadow:0 3px 10px #3454 }
-    .panel { background:#fffcf1eF; border:2px solid #fff; border-radius:18px; padding:12px 16px; box-shadow:0 8px 24px #28533822; }
-    .controls { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px }
-    .stats { display:flex; gap:16px; font-weight:800 }
-    .stats span { white-space:nowrap }
-    select, .control-btn { border:2px solid #a9c7a9; border-radius:10px; padding:8px 10px; background:white; color:var(--ink); font-weight:700 }
-    #game { position:relative; height:min(65vh,560px); min-height:390px; overflow:hidden; border:5px solid #fff; border-radius:24px; background:linear-gradient(#aee2f0 0%,#d8f0df 53%,#91b66e 54%,#739455 100%); box-shadow:0 14px 35px #294a4433; isolation:isolate }
-    .sun { position:absolute; width:64px;height:64px;border-radius:50%;right:12%;top:9%;background:#ffe89a;box-shadow:0 0 35px #fff7a9; }
-    .mountain { position:absolute; inset:auto -5% 37%; height:49%; background:#789e99; clip-path:polygon(0 100%,0 77%,14% 32%,23% 60%,39% 8%,51% 65%,65% 20%,77% 61%,87% 31%,100% 72%,100% 100%); }
-    .mountain.back { bottom:40%; background:#9bb8aa; transform:scaleX(-1); opacity:.8; clip-path:polygon(0 100%,0 58%,13% 26%,26% 66%,41% 17%,55% 70%,69% 34%,84% 63%,94% 20%,100% 50%,100% 100%); }
-    .snow { position:absolute; inset:auto -5% 57%;height:29%; background:#fff8e8; clip-path:polygon(0 100%,14% 30%,19% 57%,39% 0,49% 53%,65% 14%,73% 51%,87% 28%,100% 75%,100% 100%); opacity:.9; }
-    .pine { position:absolute; bottom:35%; color:#376b50; font-size:clamp(27px,5vw,50px); filter:drop-shadow(1px 2px #fff5); }
-    .path { position:absolute; inset:42% 18% -18%; z-index:1; background:linear-gradient(90deg,#b99c70,#e1c99a 50%,#b99c70); clip-path:polygon(36% 0,64% 0,100% 100%,0 100%); border-top:4px solid #f4e6c6; }
-    .path::before,.path::after { content:"";position:absolute;top:0;height:100%;width:4px;background:#f7edcfaa;transform-origin:top; }
-    .path::before { left:42%; transform:rotate(13deg) }
-    .path::after { right:42%; transform:rotate(-13deg) }
-    .lane-mark { position:absolute; z-index:2; top:47%; bottom:0; width:1px; border-left:2px dashed #fff8; }
-    .lane-mark.one { left:42% }.lane-mark.two { left:58% }
-    #entities { position:absolute;inset:0;z-index:4;pointer-events:none }
-    .entity { position:absolute; left:50%; top:0; transform:translate(-50%,-50%); font-size:clamp(32px,7vw,54px); filter:drop-shadow(0 3px 2px #49301f66); user-select:none; transition:left .16s ease; }
-    #player { position:absolute; z-index:6; width:clamp(64px,11vw,94px); height:auto; bottom:7%; left:50%; transform:translateX(-50%); transition:left .16s ease; filter:drop-shadow(0 5px 3px #34251b55); }
-    #player svg { display:block;width:100%;height:auto;overflow:visible }
-    #player #leg-left,#player #leg-right { transform-box:view-box; animation:run .27s ease-in-out infinite alternate }
-    #player #leg-left { transform-origin:100px 190px }
-    #player #leg-right { transform-origin:156px 190px; animation-delay:-.27s }
-    @keyframes run { from{transform:rotate(-11deg)} to{transform:rotate(11deg)} }
-    #player.hop { animation:hop .24s ease-out }
-    @keyframes hop { 0%{translate:0 0} 45%{translate:0 -22px} 100%{translate:0 0} }
-    .modal { position:absolute;z-index:10;inset:0;display:grid;place-items:center;background:#173a35aa;padding:16px }
-    .modal[hidden] { display:none }
-    .quiz { width:min(520px,100%);background:var(--cream);border:3px solid white;border-radius:20px;padding:20px;box-shadow:0 12px 40px #102d2b66 }
-    .quiz h2 { margin:0 0 8px;color:#315f48 }
-    #answers { display:grid;gap:8px;margin:14px 0 }
-    #answers button { border:2px solid #c5d8bd;background:white;border-radius:12px;text-align:left;padding:11px;cursor:pointer;font-weight:650;color:var(--ink) }
-    #answers button:hover:not(:disabled) { background:#edf7e9;border-color:#669568 }
-    #feedback { min-height:1.5em;font-weight:750 }
-    .actions {display:flex;justify-content:center;gap:10px;margin-top:10px}
-    #startBtn,#restartBtn,.next-btn { background:#376b50;color:white;border:0;border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer }
-    #startBtn:hover,#restartBtn:hover,.next-btn:hover { background:#28543e }
-    .mobile-controls { display:flex;justify-content:center;gap:14px;padding-top:12px }
-    .mobile-controls button { width:76px;height:52px;border:2px solid #fff;border-radius:15px;background:#fff9e9;color:#315f48;font-size:1.4rem;font-weight:900;box-shadow:0 4px 12px #2345;touch-action:manipulation }
-    .hint { text-align:center;font-size:.9rem;margin:8px 0;color:#294b44 }
-    #message { position:absolute;z-index:8;inset:0;display:grid;place-items:center;text-align:center;background:#173a3599;color:white;padding:24px }
-    #message[hidden] {display:none}
-    #message .box {max-width:420px;background:#fff9e9;color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 10px 30px #173a3580}
-    #message h2 {margin-top:0;color:#315f48}
-    @media(max-width:560px){.wrap{padding:10px}.controls{justify-content:center}.stats{width:100%;justify-content:space-around}.panel{padding:10px}#game{min-height:370px;height:58vh}.tag{font-size:.85rem}}
-  </style>
-</head>
-<body>
-<div class="wrap">
-  <header><h1>⛰️ Murmeltier-Berglauf</h1><span class="tag">Brezn sammeln · Hindernissen ausweichen</span></header>
-  <section class="panel controls" aria-label="Spieleinstellungen und Spielstand">
-    <label><strong>Jahrgangsstufe: </strong><select id="levelSelect" aria-label="Jahrgangsstufe"></select></label>
-    <div class="stats"><span>⭐ Punkte: <b id="score">0</b></span><span>❤️ Leben: <b id="lives">3</b></span><span>🥨 Richtig: <b id="correct">0</b>/<b id="answered">0</b></span></div>
-    <button class="control-btn" id="startBtn">Los geht's!</button>
-  </section>
-  <main id="game" aria-label="Spielbereich: drei Bergweg-Bahnen">
-    <div class="sun"></div><div class="mountain back"></div><div class="mountain"></div><div class="snow"></div>
-    <span class="pine" style="left:5%;bottom:31%">🌲</span><span class="pine" style="left:13%;bottom:27%">🌲</span><span class="pine" style="right:8%;bottom:32%">🌲</span><span class="pine" style="right:16%;bottom:26%">🌲</span>
-    <div class="path"></div><div class="lane-mark one"></div><div class="lane-mark two"></div>
-    <div id="entities"></div><div id="player" aria-label="Murmeltier-Spieler"></div>
-    <div id="message"><div class="box"><h2>Servus, Murmeltier!</h2><p>Wechsle die Bahn, weich Steinböcken, Seilbahnen und E-Bikern aus und schnapp dir Brezn für Physikaufgaben.</p><p><strong>Steuerung:</strong> ← → oder A/D · am Handy die Knöpfe</p><button id="restartBtn">Spiel starten</button></div></div>
-    <div class="modal" id="quizModal" hidden><div class="quiz" role="dialog" aria-modal="true" aria-labelledby="questionTitle"><h2 id="questionTitle">🥨 Brezn-Aufgabe</h2><p id="questionText"></p><div id="answers"></div><p id="feedback" aria-live="polite"></p><div class="actions"><button class="next-btn" id="continueBtn" hidden>Weiterlaufen</button></div></div></div>
-  </main>
-  <div class="mobile-controls" aria-label="Steuerung"><button id="leftBtn" aria-label="Eine Bahn nach links">←</button><button id="rightBtn" aria-label="Eine Bahn nach rechts">→</button></div>
-  <p class="hint">Tipp: Bahnwechsel mit den Pfeiltasten, A/D oder den Bildschirmknöpfen. Brezn bringen eine Physikaufgabe!</p>
-</div>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#78c6e8"><title>Murmeltier-Berglauf</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#263629}*{box-sizing:border-box}body{margin:0;background:#d9edce}.page{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px}.topbar,.controls{width:min(100%,900px);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{margin:0;color:#294c31;font-size:clamp(1.25rem,4vw,2rem)}.stats{display:flex;gap:8px}.badge{background:#fff8e8;border:2px solid #d8c99e;border-radius:999px;padding:6px 12px;font-weight:750}
+#game{position:relative;isolation:isolate;overflow:hidden;width:min(100%,900px);height:min(70vh,620px);min-height:390px;border:4px solid #fff8e8;border-radius:22px;background:linear-gradient(#77c8eb 0%,#c6e9e6 43%,#a7c77d 44%,#6e9b55 100%);box-shadow:0 10px 28px #243b2940;touch-action:pan-y}.mountain{position:absolute;inset:0;pointer-events:none}.back{z-index:0;top:14%;height:43%;background:#edf2e6;clip-path:polygon(0 72%,12% 36%,19% 55%,34% 8%,43% 48%,57% 17%,69% 58%,82% 13%,100% 68%,100% 100%,0 100%)}.mid{z-index:0;top:24%;height:38%;background:#8fb485;clip-path:polygon(0 61%,14% 20%,25% 59%,40% 18%,54% 60%,70% 23%,83% 58%,94% 32%,100% 49%,100% 100%,0 100%)}.hill{position:absolute;z-index:0;bottom:0;width:72%;height:46%;pointer-events:none;background:#709451}.hill.left{left:-26%;clip-path:polygon(0 6%,100% 44%,100% 100%,0 100%)}.hill.right{right:-25%;background:#608449;clip-path:polygon(0 47%,100% 0,100% 100%,0 100%)}.sun{position:absolute;z-index:0;top:7%;right:12%;width:58px;height:58px;border-radius:50%;background:#ffe793;box-shadow:0 0 35px #fff5b877}
+#road{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}#road:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#60645e,#85847a 50%,#60645e);clip-path:polygon(46% 42%,54% 42%,100% 100%,0 100%)}.road-dash{position:absolute;z-index:2;background:#f9edc9;border-radius:3px;transform:translateX(-50%);opacity:.9}
+#objects,#player-layer{position:absolute;inset:0;pointer-events:none}#objects{z-index:4}.game-object{position:absolute;transform:translate(-50%,-50%);line-height:1;filter:drop-shadow(0 3px 2px #18251b75);user-select:none}.game-object.brezel{filter:drop-shadow(0 0 10px #ffe375)}#player-layer{z-index:6}#player{position:absolute;bottom:7%;left:50%;width:clamp(66px,13vw,104px);transform:translateX(-50%);transition:left 170ms ease-out;filter:drop-shadow(0 4px 2px #18251b55)}#player-art{width:100%}#player-art svg{display:block;width:100%;height:auto;overflow:visible;animation:bob 520ms ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}#player-art #leg-left,#player-art #leg-right{transform-box:fill-box;animation:legs 380ms ease-in-out infinite alternate}#player-art #leg-left,#player-art #leg-right{transform-origin:50% 0%}#player-art #leg-right{animation-delay:-380ms}@keyframes legs{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}#player-art.hop{animation:hop 240ms ease-out}@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-23px)}}
+.controls{font-size:.92rem}.buttons{display:flex;gap:10px}.buttons button,.main-button{border:0;border-radius:13px;padding:10px 18px;background:#315d3a;color:white;font:inherit;font-weight:800;box-shadow:0 3px 0 #214329;cursor:pointer}.buttons button{font-size:1.25rem;min-width:58px;touch-action:manipulation}.overlay{position:absolute;z-index:10;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#17251db8}.panel{width:min(100%,470px);background:#fff8e8;border:4px solid #e7cf8f;border-radius:20px;padding:22px;text-align:center;box-shadow:0 12px 35px #1118}.panel h2{margin:0 0 8px;color:#315d3a}.panel p{line-height:1.45}.panel select{width:100%;margin:5px 0 14px;padding:10px;border:2px solid #c4b98f;border-radius:10px;background:#fff;font:inherit}.question-options{display:grid;gap:8px;margin-top:14px}.question-options button{border:2px solid #c9bb8e;background:white;padding:10px;border-radius:10px;cursor:pointer;text-align:left;font:inherit}.feedback{min-height:1.5em;font-weight:800}.small{font-size:.86rem;color:#596454}.hidden{display:none!important}button:focus-visible,select:focus-visible{outline:3px solid #e4a900;outline-offset:2px}@media(max-width:520px){.page{padding:8px}#game{min-height:390px;height:67vh;border-radius:16px}.panel{padding:17px}}
+</style></head>
+<body><main class="page">
+<header class="topbar"><h1>🐿️ Murmeltier-Berglauf</h1><div class="stats" aria-live="polite"><span class="badge">Punkte: <span id="score">0</span></span><span class="badge">Leben: <span id="lives">❤️❤️❤️</span></span></div></header>
+<section id="game" aria-label="Murmeltier-Berglauf-Spiel"><div class="sun"></div><div class="mountain back"></div><div class="mountain mid"></div><div class="hill left"></div><div class="hill right"></div><div id="road"></div><div id="objects"></div><div id="player-layer"><div id="player"><div id="player-art"></div></div></div>
+<div id="start-overlay" class="overlay"><div class="panel"><h2>Auf geht’s, Murmeltier!</h2><p>Weiche Steinböcken, Seilbahnen und E-Bikern aus. Sammle Brezn und knacke Physikaufgaben für Extrapunkte.</p><label for="grade">Jahrgangsstufe</label><select id="grade"><option value="5-6">Jahrgang 5–6</option><option value="7-8">Jahrgang 7–8</option><option value="9-10">Jahrgang 9–10</option></select><button id="start-button" class="main-button">Los geht’s!</button><p id="load-message" class="small">Steuerung: ← / → oder A / D. Am Handy die Pfeiltasten verwenden.</p></div></div>
+<div id="question-overlay" class="overlay hidden"><div class="panel"><h2>🥨 Brezn-Frage!</h2><p id="question-text"></p><div id="question-options" class="question-options"></div><p id="question-feedback" class="feedback" aria-live="polite"></p></div></div>
+<div id="end-overlay" class="overlay hidden"><div class="panel"><h2 id="end-title">Berglauf geschafft!</h2><p id="end-summary"></p><button id="restart-button" class="main-button">No amoi spielen</button></div></div>
+</section><nav class="controls" aria-label="Spielsteuerung"><span>Wechsle die Bahn und sammle Brezn für Physikaufgaben.</span><div class="buttons"><button id="left-button" aria-label="Nach links">◀</button><button id="right-button" aria-label="Nach rechts">▶</button></div></nav></main>
 <script>
-(() => {
-  const LANES = [20, 50, 80];
-  const game = document.querySelector('#game'), player = document.querySelector('#player');
-  const entities = document.querySelector('#entities'), message = document.querySelector('#message');
-  const quizModal = document.querySelector('#quizModal'), levelSelect = document.querySelector('#levelSelect');
-  const scoreEl = document.querySelector('#score'), livesEl = document.querySelector('#lives');
-  const correctEl = document.querySelector('#correct'), answeredEl = document.querySelector('#answered');
-  let data, lane=1, score=0, lives=3, correct=0, answered=0, running=false, paused=false;
-  let objects=[], lastTime=0, spawnClock=0, animationId=0, questionDeck=[];
-
-  // SCORM 1.2: läuft auch ohne LMS lokal weiter.
-  function findApi(win) {
-    let depth=0;
-    while (win && depth++ < 500) { if (win.API) return win.API; if (win.parent===win) break; win=win.parent; }
-    return null;
-  }
-  const scormApi = findApi(window);
-  let scormOn = false;
-  function scormCall(name, value) {
-    try { return scormApi && scormApi[name] ? scormApi[name](...(value===undefined?[]:[value])) : null; }
-    catch(e) { console.warn('SCORM-Aufruf fehlgeschlagen:', name, e); return null; }
-  }
-  if (scormApi) {
-    scormOn = String(scormCall('LMSInitialize','')) === 'true';
-    if (scormOn) {
-      const status = scormCall('LMSGetValue','cmi.core.lesson_status');
-      if (status === 'not attempted' || !status) scormCall('LMSSetValue','cmi.core.lesson_status','incomplete');
-      scormCall('LMSCommit','');
-    }
-  }
-  function saveScorm(done=false) {
-    if (!scormOn) return;
-    const percent = answered ? Math.round(correct/answered*100) : 0;
-    scormCall('LMSSetValue','cmi.core.score.raw',String(percent));
-    scormCall('LMSSetValue','cmi.core.score.min','0');
-    scormCall('LMSSetValue','cmi.core.score.max','100');
-    scormCall('LMSSetValue','cmi.core.lesson_status',done?'completed':'incomplete');
-    scormCall('LMSCommit','');
-  }
-  function finishScorm(){ if(scormOn){saveScorm(true);scormCall('LMSFinish','');scormOn=false;} }
-  window.addEventListener('pagehide',finishScorm);
-
-  fetch('./fragen.json').then(r=>{if(!r.ok)throw new Error('fragen.json nicht gefunden');return r.json()})
-    .then(json=>{data=json; json.levels.forEach(level=>{const o=document.createElement('option');o.value=level.id;o.textContent=level.label;levelSelect.append(o)}); document.querySelector('#startBtn').disabled=false;})
-    .catch(err=>{console.error(err);document.querySelector('#questionText').textContent='Die Datei fragen.json konnte nicht geladen werden. Bitte prüfe, ob sie neben index.html liegt.';document.querySelector('#startBtn').disabled=true;});
-  document.querySelector('#startBtn').disabled=true;
-  fetch('./murmeltier.svg').then(r=>{if(!r.ok)throw new Error('murmeltier.svg nicht gefunden');return r.text()}).then(svg=>{player.innerHTML=svg;}).catch(err=>{console.error(err);player.textContent='🐿️';});
-
-  function setLane(next, hop=true) {
-    const target=Math.max(0,Math.min(2,lane+next)); if(target===lane)return;
-    lane=target; player.style.left=LANES[lane]+'%';
-    if(hop){player.classList.remove('hop');void player.offsetWidth;player.classList.add('hop');}
-  }
-  document.addEventListener('keydown',e=>{
-    if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a'){e.preventDefault();if(running&&!paused)setLane(-1)}
-    if(e.key==='ArrowRight'||e.key.toLowerCase()==='d'){e.preventDefault();if(running&&!paused)setLane(1)}
-  });
-  document.querySelector('#leftBtn').addEventListener('click',()=>running&&!paused&&setLane(-1));
-  document.querySelector('#rightBtn').addEventListener('click',()=>running&&!paused&&setLane(1));
-
-  function activeQuestions(){const selected=data.levels.find(l=>l.id===levelSelect.value)||data.levels[0]; return selected.questions||[];}
-  function spawn(){
-    const isPretzel=Math.random()<0.27;
-    const type=isPretzel?'pretzel':['goat','cable','ebike'][Math.floor(Math.random()*3)];
-    const el=document.createElement('div');el.className='entity';el.textContent={pretzel:'🥨',goat:'🐐',cable:'🚠',ebike:'🚴'}[type];
-    const obj={el,type,lane:Math.floor(Math.random()*3),y:-5,done:false};
-    el.style.left=LANES[obj.lane]+'%';el.style.top='-5%';entities.append(el);objects.push(obj);
-  }
-  function updateStats(){scoreEl.textContent=score;livesEl.textContent=lives;correctEl.textContent=correct;answeredEl.textContent=answered;}
-  function start(){ if(!data)return; objects.forEach(o=>o.el.remove());objects=[];score=0;lives=3;correct=0;answered=0;lane=1;paused=false;running=true;spawnClock=0;lastTime=0;questionDeck=[];player.style.left='50%';updateStats();message.hidden=true;cancelAnimationFrame(animationId);animationId=requestAnimationFrame(loop); }
-  document.querySelector('#restartBtn').addEventListener('click',start);
-  document.querySelector('#startBtn').addEventListener('click',start);
-
-  function askQuestion(){
-    const questions=activeQuestions(); if(!questions.length){resumeAfterQuestion();return;}
-    if(!questionDeck.length) questionDeck=questions.map((_,i)=>i).sort(()=>Math.random()-.5);
-    const q=questions[questionDeck.pop()]; paused=true; quizModal.hidden=false;
-    document.querySelector('#questionText').textContent=q.prompt;
-    const box=document.querySelector('#answers');box.replaceChildren();
-    document.querySelector('#feedback').textContent='';document.querySelector('#continueBtn').hidden=true;
-    q.choices.forEach((choice,i)=>{const b=document.createElement('button');b.textContent=choice;b.addEventListener('click',()=>{
-      [...box.children].forEach(x=>x.disabled=true);answered++;
-      const isRight=i===q.answerIndex;
-      if(isRight){correct++;score+=50;document.querySelector('#feedback').textContent='Richtig! +50 Punkte. '+(q.explanation||'')} else {document.querySelector('#feedback').textContent='Knapp vorbei! '+(q.explanation||'')}
-      updateStats();saveScorm();document.querySelector('#continueBtn').hidden=false;
-    });box.append(b);});
-  }
-  function resumeAfterQuestion(){quizModal.hidden=true;paused=false;lastTime=performance.now();animationId=requestAnimationFrame(loop);}
-  document.querySelector('#continueBtn').addEventListener('click',resumeAfterQuestion);
-
-  function endGame(){running=false;paused=false;saveScorm(true);message.hidden=false;message.querySelector('h2').textContent='Guad g’macht!';message.querySelector('p').innerHTML=`Dein Ergebnis: <strong>${score} Punkte</strong><br>Richtige Physikantworten: <strong>${correct} von ${answered}</strong>`;document.querySelector('#restartBtn').textContent='Nochmal spielen';}
-  function loop(now){if(!running||paused)return;const dt=Math.min((now-lastTime)/1000||0,0.05);lastTime=now;spawnClock+=dt;
-    const speed=25+Math.min(score/20,18);
-    if(spawnClock>Math.max(.65,1.25-score/350)){spawn();spawnClock=0;}
-    for(let i=objects.length-1;i>=0;i--){const o=objects[i];o.y+=speed*dt;o.el.style.top=o.y+'%';
-      if(!o.done&&o.y>76&&o.y<91&&o.lane===lane){o.done=true;
-        if(o.type==='pretzel'){score+=10;updateStats();o.el.remove();objects.splice(i,1);askQuestion();return;}
-        lives--;updateStats();o.el.textContent='💥';setTimeout(()=>o.el.remove(),250);objects.splice(i,1);
-        if(lives<=0){endGame();return;}
-      } else if(o.y>108){if(!o.done&&o.type==='pretzel')score+=5;o.el.remove();objects.splice(i,1);updateStats();}
-    }
-    animationId=requestAnimationFrame(loop);
-  }
+(()=>{'use strict';
+const $=id=>document.getElementById(id), game=$('game'), player=$('player'), art=$('player-art'), objectsLayer=$('objects');
+const lanes=[20,50,80], obstacles=[['🐐','Steinbock'],['🚠','Seilbahn'],['🚴','E-Biker']];
+let score=0,lives=3,lane=1,running=false,paused=false,last=0,spawn=0,speed=.035,phase=0,questions={},grade='5-6',pool=[],seen=new Set(),correct=0,answered=0,items=[],dashes=[],api=null,apiReady=false,scormDone=false;
+function findAPI(w){for(let i=0;i<10&&w;i++){try{if(w.API)return w.API;if(w.parent===w)break;w=w.parent}catch(_){break}}try{w=window.opener;for(let i=0;i<10&&w;i++){if(w.API)return w.API;if(w.parent===w)break;w=w.parent}}catch(_){}return null}
+function initSCORM(){api=findAPI(window);if(!api)return;try{apiReady=api.LMSInitialize('')==='true'}catch(e){console.warn('SCORM-Initialisierung:',e)}}
+function setSCORM(name,value){if(apiReady)try{api.LMSSetValue(name,String(value))}catch(e){console.warn('SCORM-Wert:',name,e)}}
+function finishSCORM(status){if(!apiReady||scormDone)return;scormDone=true;setSCORM('cmi.core.score.raw',Math.min(100,score));setSCORM('cmi.core.score.min',0);setSCORM('cmi.core.score.max',100);setSCORM('cmi.core.lesson_status',status);try{api.LMSCommit('');api.LMSFinish('')}catch(e){console.warn('SCORM-Abschluss:',e)}apiReady=false}
+async function loadFiles(){try{const [s,j]=await Promise.all([fetch('./murmeltier.svg'),fetch('./fragen.json')]);if(!s.ok||!j.ok)throw Error('murmeltier.svg und fragen.json müssen neben index.html liegen.');art.innerHTML=await s.text();questions=await j.json()}catch(e){console.error(e);$('start-button').disabled=true;$('load-message').textContent='Ladefehler: '+e.message+' Bitte über einen Webserver öffnen.'}}
+function setupRoad(){for(let line=0;line<2;line++)for(let i=0;i<10;i++){let el=document.createElement('i');el.className='road-dash';$('road').appendChild(el);dashes.push({el,line,offset:i/10})}}
+function drawRoad(dt){phase=(phase+dt*.0006*(speed/.035))%1;let h=game.clientHeight;for(const d of dashes){let p=(phase+d.offset)%1,y=42+p*58,w=4+p*46,x=d.line===0?50-w/3:50+w/3;d.el.style.left=x+'%';d.el.style.top=h*y/100+'px';d.el.style.width=1+p*2.7+'%';d.el.style.height=2+p*21+'px'}}
+function setLane(n){n=Math.max(0,Math.min(2,n));if(n===lane||!running||paused)return;lane=n;player.style.left=lanes[lane]+'%';art.classList.remove('hop');void art.offsetWidth;art.classList.add('hop')}
+function spawnObject(){let isBrezel=Math.random()<.23,l=Math.floor(Math.random()*3),type=isBrezel?['🥨','Brezn']:obstacles[Math.floor(Math.random()*obstacles.length)],el=document.createElement('div');el.className='game-object '+(isBrezel?'brezel':'obstacle');el.textContent=type[0];el.setAttribute('aria-label',type[1]);objectsLayer.appendChild(el);items.push({el,lane:l,y:39,kind:isBrezel?'brezel':'obstacle',hit:false})}
+function updateObjects(dt){for(const o of items){o.y+=dt*speed;let p=Math.max(0,(o.y-39)/61),w=4+p*46,x=50+(lanes[o.lane]-50)*Math.min(1,w/46);o.el.style.left=x+'%';o.el.style.top=o.y+'%';o.el.style.fontSize=`clamp(${24+p*28}px,${4+p*3}vw,${42+p*25}px)`;if(!o.hit&&o.y>81&&o.y<94&&o.lane===lane){o.hit=true;o.kind==='brezel'?showQuestion():loseLife()}}items=items.filter(o=>{if(o.y>108||o.hit){o.el.remove();return false}return true})}
+function loseLife(){lives=Math.max(0,lives-1);$('lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);if(!lives)endGame(false)}
+function addScore(n){score=Math.max(0,score+n);$('score').textContent=score}
+function asList(v){return Array.isArray(v)?v:(v&&Array.isArray(v.questions)?v.questions:[])}
+function getQuestionPool(){
+  const levelMap={'5-6':'jahrgang-5-6','7-8':'jahrgang-7-8','9-10':'jahrgang-9-10'};
+  const levelId=levelMap[grade];
+  const level=(questions.levels||[]).find(x=>x.id===levelId);
+  return level?asList(level):[];
+}
+function showQuestion(){pool=getQuestionPool();if(!pool.length){addScore(5);return}let available=pool.map((q,i)=>({q,i})).filter(x=>!seen.has(x.i));if(!available.length){seen.clear();available=pool.map((q,i)=>({q,i}))}let chosen=available[Math.floor(Math.random()*available.length)];seen.add(chosen.i);let q=chosen.q;paused=true;$('question-text').textContent=q.prompt||q.question||q.text||'Wähle die richtige Antwort.';$('question-feedback').textContent='';let box=$('question-options');box.innerHTML='';(q.answers||q.options||[]).forEach((answer,i)=>{let b=document.createElement('button');b.textContent=answer;b.addEventListener('click',()=>answerQuestion(i,q));box.appendChild(b)});$('question-overlay').classList.remove('hidden')}
+function answerQuestion(i,q){answered++;let right=Number(q.answerIndex)===i;if(right){correct++;addScore(50);$('question-feedback').textContent='Richtig! 50 Extrapunkte – guad gmacht! '+(q.explanation||'')}else $('question-feedback').textContent='Leider ned ganz. '+(q.explanation||'Weiter geht’s!');$('question-options').querySelectorAll('button').forEach(b=>b.disabled=true);setTimeout(()=>{$('question-overlay').classList.add('hidden');paused=false},900)}
+function start(){grade=$('grade').value;score=0;lives=3;lane=1;speed=.035;correct=0;answered=0;seen.clear();items.forEach(o=>o.el.remove());items=[];$('score').textContent='0';$('lives').textContent='❤️❤️❤️';player.style.left='50%';$('start-overlay').classList.add('hidden');$('end-overlay').classList.add('hidden');running=true;paused=false;scormDone=false;initSCORM();last=0;spawn=0;requestAnimationFrame(loop)}
+function endGame(completed){if(!running)return;running=false;$('end-title').textContent=completed?'Berglauf geschafft!':'Da war a Hindernis!';$('end-summary').textContent=`Dein Punktestand: ${score}. Richtig gelöste Physikaufgaben: ${correct} von ${answered}.`;$('end-overlay').classList.remove('hidden');finishSCORM(answered>0&&correct===answered?'passed':'completed')}
+function loop(t){if(!running)return;if(!last)last=t;let dt=Math.min(40,t-last);last=t;if(!paused){drawRoad(dt);spawn+=dt;if(spawn>Math.max(700,1350-score*.8)){spawnObject();spawn=0}updateObjects(dt);speed=Math.min(.06,.035+score*.00002);if(score>=500)endGame(true)}if(running)requestAnimationFrame(loop)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a'){e.preventDefault();setLane(lane-1)}else if(e.key==='ArrowRight'||e.key.toLowerCase()==='d'){e.preventDefault();setLane(lane+1)}});$('left-button').onclick=()=>setLane(lane-1);$('right-button').onclick=()=>setLane(lane+1);$('start-button').onclick=start;$('restart-button').onclick=()=>{$('end-overlay').classList.add('hidden');$('start-overlay').classList.remove('hidden')};window.addEventListener('beforeunload',()=>{if(apiReady)finishSCORM('incomplete')});setupRoad();loadFiles();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
