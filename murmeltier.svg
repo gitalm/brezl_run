@@ -1,57 +1,176 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" id="murmeltier">
   <style>
-    #leg-left, #leg-right, #arm-left, #arm-right { transform-box: fill-box; }
-    #leg-left { transform-origin: 50% 10%; }
-    #leg-right { transform-origin: 50% 10%; }
-    #arm-left { transform-origin: 90% 15%; }
-    #arm-right { transform-origin: 10% 15%; }
+    #murmeltier #leg-left,#murmeltier #leg-right,#murmeltier #shin-left,#murmeltier #shin-right,
+    #murmeltier #arm-left,#murmeltier #arm-right,#murmeltier #tail,#murmeltier #head,#murmeltier #runner{
+      transform-box:fill-box;
+    }
+    #murmeltier #leg-left,#murmeltier #leg-right{transform-origin:50% 0%}
+    #murmeltier #shin-left,#murmeltier #shin-right{transform-origin:50% 8%}
+    #murmeltier #arm-left{transform-origin:88% 10%}
+    #murmeltier #arm-right{transform-origin:12% 10%}
+    #murmeltier #tail{transform-origin:50% 0%}
+    #murmeltier #head{transform-origin:50% 90%}
+    #murmeltier #runner{transform-origin:50% 100%}
+
+    /* Huefte: Beine schwingen gegeneinander */
+    #murmeltier #leg-left{animation:m-leg .42s ease-in-out infinite alternate}
+    #murmeltier #leg-right{animation:m-leg .42s ease-in-out infinite alternate-reverse}
+    @keyframes m-leg{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+
+    /* Knie: Fuss knickt beim Vorwaertschwingen ab */
+    #murmeltier #shin-left{animation:m-knee .42s ease-in-out infinite alternate}
+    #murmeltier #shin-right{animation:m-knee .42s ease-in-out infinite alternate-reverse}
+    @keyframes m-knee{from{transform:rotate(8deg)}to{transform:rotate(-44deg)}}
+
+    /* Arme: gegenlaeufiges Schwungen */
+    #murmeltier #arm-left{animation:m-arm .42s ease-in-out infinite alternate}
+    #murmeltier #arm-right{animation:m-arm .42s ease-in-out infinite alternate-reverse}
+    @keyframes m-arm{from{transform:rotate(14deg)}to{transform:rotate(-16deg)}}
+
+    /* Schwanz: wedelt nach links und rechts */
+    #murmeltier #tail{animation:m-tail .42s ease-in-out infinite}
+    @keyframes m-tail{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+
+    /* Kopf: leicht Gegenwippen */
+    #murmeltier #head{animation:m-head .42s ease-in-out infinite}
+    @keyframes m-head{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(2px) rotate(-2.2deg)}}
+
+    /* Ganzer Koerper: leichtes Huepfen + Squash */
+    #murmeltier #runner{animation:m-hop .42s ease-in-out infinite}
+    @keyframes m-hop{
+      0%,100%{transform:translateY(0) scaleY(1) scaleX(1)}
+      30%{transform:translateY(-8px) scaleY(1.03) scaleX(.985)}
+      55%{transform:translateY(-6px) scaleY(1.02) scaleX(.99)}
+      80%{transform:translateY(1px) scaleY(.97) scaleX(1.02)}
+    }
   </style>
-  <!-- Hinteres linkes Bein -->
-  <g id="leg-left">
-    <path d="M99 175 C90 181 82 193 77 207 L67 222 C61 232 68 241 81 241 L99 238 C110 236 114 224 112 214 L115 189 Z" fill="#9b6036" stroke="#482d1c" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M78 207 C70 215 65 224 67 231 C69 238 78 240 88 238 L101 235 C108 232 111 224 108 216 L104 209 Z" fill="#c58b56" stroke="#482d1c" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M76 228 L79 233 M87 228 L90 233 M98 226 L101 230" stroke="#482d1c" stroke-width="3" stroke-linecap="round"/>
-  </g>
-  <!-- Hinteres rechtes Bein -->
-  <g id="leg-right">
-    <path d="M157 175 C166 181 174 193 179 207 L189 222 C195 232 188 241 175 241 L157 238 C146 236 142 224 144 214 L141 189 Z" fill="#9b6036" stroke="#482d1c" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M178 207 C186 215 191 224 189 231 C187 238 178 240 168 238 L155 235 C148 232 145 224 148 216 L152 209 Z" fill="#c58b56" stroke="#482d1c" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M180 228 L177 233 M169 228 L166 233 M158 226 L155 230" stroke="#482d1c" stroke-width="3" stroke-linecap="round"/>
-  </g>
-  <!-- Körper -->
-  <g id="body">
-    <path d="M128 85 C101 84 80 98 72 119 C64 140 67 166 78 185 C88 204 105 215 128 218 C151 215 168 204 178 185 C189 166 192 140 184 119 C176 98 155 84 128 85 Z" fill="#b87945" stroke="#482d1c" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M93 107 C82 123 81 145 87 160 C93 174 105 181 116 183 C126 186 130 186 140 183 C151 181 163 174 169 160 C175 145 174 123 163 107 C151 97 140 94 128 94 C116 94 105 97 93 107 Z" fill="#ce915a"/>
-    <path d="M94 111 C105 103 116 100 128 100 C140 100 151 103 162 111 C154 121 146 127 128 127 C110 127 102 121 94 111 Z" fill="#d9a16c" opacity="0.7"/>
-    <path d="M99 143 Q108 150 117 147 Q128 154 139 147 Q148 150 157 143 Q153 161 143 166 Q128 173 113 166 Q103 161 99 143 Z" fill="#b87945" opacity="0.65"/>
-    <path d="M88 177 C100 192 113 199 128 199 C143 199 156 192 168 177 C163 197 149 207 128 211 C107 207 93 197 88 177 Z" fill="#a5683c" opacity="0.8"/>
-  </g>
-  <!-- Kopf -->
-  <g id="head">
-    <path d="M94 79 C83 70 81 56 88 46 C94 35 108 34 117 42 Q128 34 139 42 C148 34 162 35 168 46 C175 56 173 70 162 79 C153 90 142 95 128 96 C114 95 103 90 94 79 Z" fill="#b87945" stroke="#482d1c" stroke-width="5" stroke-linejoin="round"/>
-    <ellipse cx="96" cy="51" rx="17" ry="19" fill="#b87945" stroke="#482d1c" stroke-width="5"/>
-    <ellipse cx="96" cy="52" rx="9" ry="11" fill="#d9a16c"/>
-    <ellipse cx="160" cy="51" rx="17" ry="19" fill="#b87945" stroke="#482d1c" stroke-width="5"/>
-    <ellipse cx="160" cy="52" rx="9" ry="11" fill="#d9a16c"/>
-    <path d="M101 42 Q110 36 118 40 Q128 34 138 40 Q146 36 155 42 Q170 55 163 71 Q158 83 145 88 Q128 94 111 88 Q98 83 93 71 Q86 55 101 42 Z" fill="#c98a53" stroke="#482d1c" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M110 39 Q116 31 122 37 L128 29 L135 37 Q143 31 147 40" fill="#c98a53" stroke="#482d1c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-  </g>
-  <!-- Linker Arm -->
-  <g id="arm-left">
-    <path d="M84 107 C73 109 66 117 60 130 L49 149 C44 158 48 167 57 168 C63 169 67 164 72 157 L85 141 C94 136 100 124 98 116 Z" fill="#b87945" stroke="#482d1c" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M51 148 C43 151 42 160 48 166 C53 171 62 169 66 163 L72 154 Q65 148 59 148 Z" fill="#c98a53" stroke="#482d1c" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M51 160 L55 165 M59 158 L63 162" fill="none" stroke="#482d1c" stroke-width="3" stroke-linecap="round"/>
-  </g>
-  <!-- Rechter Arm -->
-  <g id="arm-right">
-    <path d="M172 107 C183 109 190 117 196 130 L207 149 C212 158 208 167 199 168 C193 169 189 164 184 157 L171 141 C162 136 156 124 158 116 Z" fill="#b87945" stroke="#482d1c" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M205 148 C213 151 214 160 208 166 C203 171 194 169 190 163 L184 154 Q191 148 197 148 Z" fill="#c98a53" stroke="#482d1c" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M205 160 L201 165 M197 158 L193 162" fill="none" stroke="#482d1c" stroke-width="3" stroke-linecap="round"/>
-  </g>
-  <!-- Buschiger Schwanz -->
-  <g id="tail">
-    <path d="M128 192 C114 190 106 199 108 211 C109 222 119 229 128 225 C138 229 148 222 149 211 C150 199 142 190 128 192 Z" fill="#e1b17e" stroke="#482d1c" stroke-width="4.5" stroke-linejoin="round"/>
-    <path d="M116 204 Q121 198 127 201 Q134 196 140 204 Q144 211 137 216 Q131 222 124 218 Q115 216 116 204 Z" fill="#f0c99a"/>
-    <path d="M119 210 Q125 206 130 211 M126 217 Q132 212 137 216" fill="none" stroke="#bd8653" stroke-width="3" stroke-linecap="round"/>
+
+  <g id="runner">
+    <!-- ================= Arme: HINTER dem Koerper ================= -->
+    <!-- Linker Arm (hinter dem Ruecken, nur aussen sichtbar) -->
+    <g id="arm-left">
+      <path d="M90 106 C78 105 66 112 58 124 C52 133 51 143 55 150 C59 156 67 158 72 153 C77 148 79 141 82 134 C86 124 92 117 99 114 Z"
+            fill="#a06438" stroke="#4a2a18" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Pfote mit dunklem Polster -->
+      <path d="M56 148 C48 151 46 161 52 167 C58 172 68 170 72 163 C75 157 71 150 64 148 Z"
+            fill="#6b4226" stroke="#4a2a18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M53 160 L57 165 M61 158 L65 163" fill="none" stroke="#4a2a18" stroke-width="2.8" stroke-linecap="round"/>
+      <!-- Fellstrich an der Schulter -->
+      <path d="M92 118 Q85 113 80 105" stroke="#96582f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- Rechter Arm (hinter dem Ruecken, nur aussen sichtbar) -->
+    <g id="arm-right">
+      <path d="M166 106 C178 105 190 112 198 124 C204 133 205 143 201 150 C197 156 189 158 184 153 C179 148 177 141 174 134 C170 124 164 117 157 114 Z"
+            fill="#a06438" stroke="#4a2a18" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M200 148 C208 151 210 161 204 167 C198 172 188 170 184 163 C181 157 185 150 192 148 Z"
+            fill="#6b4226" stroke="#4a2a18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M203 160 L199 165 M195 158 L191 163" fill="none" stroke="#4a2a18" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M164 118 Q171 113 176 105" stroke="#96582f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- ================= Hinteres linkes Bein (mit Knie) ================= -->
+    <g id="leg-left">
+      <!-- Oberschenkel -->
+      <path d="M101 170 C90 175 81 187 76 200 C73 208 76 215 84 217 C92 219 99 214 102 206 L108 186 Z"
+            fill="#a06438" stroke="#4a2a18" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Unterschenkel + Fuss (knickt im Knie) -->
+      <g id="shin-left">
+        <path d="M82 210 C73 214 67 223 68 231 C69 239 78 243 88 240 C96 238 101 231 100 223 C99 216 92 210 82 210 Z"
+              fill="#5f3a22" stroke="#4a2a18" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M74 232 C79 236 86 237 92 235" stroke="#7a4c2c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M79 231 L81 236 M89 230 L91 235" stroke="#4a2a18" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- ================= Hinteres rechtes Bein (mit Knie) ================= -->
+    <g id="leg-right">
+      <path d="M155 170 C166 175 175 187 180 200 C183 208 180 215 172 217 C164 219 157 214 154 206 L148 186 Z"
+            fill="#a06438" stroke="#4a2a18" stroke-width="5" stroke-linejoin="round"/>
+      <g id="shin-right">
+        <path d="M174 210 C183 214 189 223 188 231 C187 239 178 243 168 240 C160 238 155 231 156 223 C157 216 164 210 174 210 Z"
+              fill="#5f3a22" stroke="#4a2a18" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M182 232 C177 236 170 237 164 235" stroke="#7a4c2c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M177 231 L175 236 M167 230 L165 235" stroke="#4a2a18" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- ================= Koerper ================= -->
+    <g id="body">
+      <!-- Grundkoerper mit weich gebogenen Fellkanten -->
+      <path d="M128 84
+               C112 84 100 89 91 97
+               C88 93 86 91 86 96
+               C80 103 76 111 73 120
+               C70 118 68 119 70 124
+               C67 134 66 146 68 157
+               C64 157 63 159 66 163
+               C69 173 74 182 81 189
+               C78 193 77 195 82 196
+               C88 203 96 209 104 212
+               C102 216 102 218 107 217
+               C114 220 121 221 128 221
+               C135 221 142 220 149 217
+               C154 218 154 216 152 212
+               C160 209 168 203 174 196
+               C179 195 178 193 175 189
+               C182 182 187 173 190 163
+               C193 159 192 157 188 157
+               C190 146 189 134 186 124
+               C188 119 186 118 183 120
+               C180 111 176 103 170 96
+               C170 91 168 93 165 97
+               C156 89 144 84 128 84 Z"
+            fill="#b87945" stroke="#4a2a18" stroke-width="5.5" stroke-linejoin="round"/>
+      <!-- Hellere Fellpartie mittig -->
+      <path d="M128 96 C112 96 100 104 94 116 C88 128 87 143 91 156 C95 169 104 178 116 182 C122 184 134 184 140 182 C152 178 161 169 165 156 C169 143 168 128 162 116 C156 104 144 96 128 96 Z" fill="#ce915a"/>
+      <!-- Heller Kern -->
+      <path d="M128 106 C116 106 107 113 103 123 C99 133 99 146 103 155 C107 164 115 170 124 172 C127 173 129 173 132 172 C141 170 149 164 153 155 C157 146 157 133 153 123 C149 113 140 106 128 106 Z" fill="#dda76e"/>
+      <!-- Weicher Lichtschein oben -->
+      <path d="M103 116 C110 108 118 104 128 104 C138 104 146 108 153 116 C146 124 138 128 128 128 C118 128 110 124 103 116 Z" fill="#e8bc85" opacity=".75"/>
+      <!-- Gebogene Fellstriche -->
+      <g stroke="#c1874f" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8">
+        <path d="M104 128 Q112 134 121 132 Q113 131 104 128"/>
+        <path d="M152 128 Q144 134 135 132 Q143 131 152 128"/>
+        <path d="M98 146 Q108 152 117 150 Q107 150 98 146"/>
+        <path d="M158 146 Q148 152 139 150 Q149 150 158 146"/>
+        <path d="M112 166 Q120 172 128 170 Q136 172 144 166"/>
+      </g>
+      <!-- Dunklere Partie am Boden -->
+      <path d="M88 178 C99 192 112 199 128 199 C144 199 157 192 168 178 C163 197 149 207 128 211 C107 207 93 197 88 178 Z" fill="#a5683c" opacity=".85"/>
+    </g>
+
+    <!-- ================= Kopf ================= -->
+    <g id="head">
+      <path d="M95 80 C84 71 81 57 88 46 C93 37 105 34 114 40 Q128 32 142 40 C151 34 163 37 168 46 C175 57 172 71 161 80 C152 90 141 96 128 96 C115 96 104 90 95 80 Z" fill="#b87945" stroke="#4a2a18" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Weich gebogene Fellbueschel an den Wangen -->
+      <g fill="#b87945" stroke="#4a2a18" stroke-width="3" stroke-linejoin="round">
+        <path d="M94 76 Q83 74 80 64 Q87 67 89 62 Q85 55 92 52 Q97 58 100 62 Z"/>
+        <path d="M162 76 Q173 74 176 64 Q169 67 167 62 Q171 55 164 52 Q159 58 156 62 Z"/>
+      </g>
+      <!-- Haartolle oben, gebogen -->
+      <path d="M111 41 Q115 29 123 38 Q128 25 133 38 Q141 29 145 41" fill="#b87945" stroke="#4a2a18" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- Ohren -->
+      <ellipse cx="95" cy="51" rx="17" ry="19" fill="#b87945" stroke="#4a2a18" stroke-width="5"/>
+      <ellipse cx="95" cy="52" rx="10" ry="12" fill="#c98a53"/>
+      <ellipse cx="95" cy="53" rx="5" ry="7" fill="#e0b078"/>
+      <ellipse cx="161" cy="51" rx="17" ry="19" fill="#b87945" stroke="#4a2a18" stroke-width="5"/>
+      <ellipse cx="161" cy="52" rx="10" ry="12" fill="#c98a53"/>
+      <ellipse cx="161" cy="53" rx="5" ry="7" fill="#e0b078"/>
+      <!-- Scheitel -->
+      <path d="M101 42 Q110 36 118 40 Q128 34 138 40 Q146 36 155 42 Q170 55 163 71 Q158 83 145 88 Q128 94 111 88 Q98 83 93 71 Q86 55 101 42 Z" fill="#c98a53" stroke="#4a2a18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M107 47 Q114 41 122 44 Q130 39 138 44 Q146 41 151 47 Q144 52 128 52 Q112 52 107 47 Z" fill="#dda76e" opacity=".7"/>
+      <g stroke="#b87c48" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85">
+        <path d="M104 62 Q110 67 117 65"/>
+        <path d="M152 62 Q146 67 139 65"/>
+        <path d="M112 78 Q120 83 128 82 Q136 83 144 78"/>
+      </g>
+    </g>
+
+    <!-- ================= Buschiger Schwanz ================= -->
+    <g id="tail">
+      <path d="M128 190 C112 187 102 197 104 211 C106 224 118 232 128 227 C139 232 150 224 152 211 C154 197 144 187 128 190 Z" fill="#e1b17e" stroke="#4a2a18" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M112 203 Q120 195 128 200 Q136 194 144 203 Q149 213 140 219 Q133 224 128 220 Q122 224 115 219 Q107 213 112 203 Z" fill="#f0c99a"/>
+      <path d="M117 209 Q123 204 128 209 M128 214 Q134 208 140 213" fill="none" stroke="#bd8653" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M120 222 Q118 226 120 228 M128 224 Q128 228 128 230 M136 222 Q138 226 136 228" stroke="#bd8653" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </g>
   </g>
 </svg>

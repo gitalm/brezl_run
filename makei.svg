@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <style>
+    #leg-left, #leg-right, #arm-left, #arm-right {
+      transform-box: fill-box;
+    }
+    #leg-left { transform-origin: 50% 10%; }
+    #leg-right { transform-origin: 50% 10%; }
+    #arm-left { transform-origin: 90% 15%; }
+    #arm-right { transform-origin: 10% 15%; }
+  </style>  <!-- Hinteres linkes Bein -->
+  <g id="leg-left">
+    <path d="M99 175
+             C90 181 82 193 77 207
+             L67 222
+             C61 232 68 241 81 241
+             L99 238
+             C110 236 114 224 112 214
+             L115 189 Z"
+          fill="#9b6036" stroke="#482d1c" stroke-width="5"
+          stroke-linejoin="round"/>
+    <path d="M78 207
+             C70 215 65 224 67 231
+             C69 238 78 240 88 238
+             L101 235
+             C108 232 111 224 108 216
+             L104 209 Z"
+          fill="#c58b56" stroke="#482d1c" stroke-width="4"
+          stroke-linejoin="round"/>
+    <path d="M76 228 L79 233 M87 228 L90 233 M98 226 L101 230"
+          stroke="#482d1c" stroke-width="3" stroke-linecap="round"/>
+  </g>  <!-- Hinteres rechtes Bein -->
+  <g id="leg-right">
+    <path d="M157 175
+             C166 181 174 193 179 207
+             L189 222
+             C195 232 188 241 175 241
+             L157 238
+             C146 236 142 224 144 214
+             L141 189 Z"
+          fill="#9b6036" stroke="#482d1c" stroke-width="5"
+          stroke-linejoin="round"/>
+    <path d="M178 207
+             C186 215 191 224 189 231
+             C187 238 178 240 168 238
+             L155 235
+             C148 232 145 224 148 216
+             L152 209 Z"
+          fill="#c58b56" stroke="#482d1c" stroke-width="4"
+          stroke-linejoin="round"/>
+    <path d="M180 228 L177 233 M169 228 L166 233 M158 226 L155 230"
+          stroke="#482d1c" stroke-width="3" stroke-linecap="round"/>
+  </g>  <!-- Körper -->
+  <g id="body">
+    <path d="M128 85
+             C101 84 80 98 72 119
+             C64 140 67 166 78 185
+             C88 204 105 215 128 218
+             C151 215 168 204 178 185
+             C189 166 192 140 184 119
+             C176 98 155 84 128 85 Z"
+          fill="#b87945" stroke="#482d1c" stroke-width="6"
+          stroke-linejoin="round"/><!-- Rücken -->
+<path d="M93 107
+         C82 123 81 145 87 160
+         C93 174 105 181 116 183
+         C126 186 130 186 140 183
+         C151 181 163 174 169 160
+         C175 145 174 123 163 107
+         C151 97 140 94 128 94
+         C116 94 105 97 93 107 Z"
+      fill="#ce915a"/>
+
+<!-- Schulter- und Rückenpartie -->
+<path d="M94 111
+         C105 103 116 100 128 100
+         C140 100 151 103 162 111
+         C154 121 146 127 128 127
+         C110 127 102 121 94 111 Z"
+      fill="#d9a16c" opacity="0.7"/>
+
+<!-- Dezente Rückenflausch-Form -->
+<path d="M99 143
+         Q108 150 117 147
+         Q128 154 139 147
+         Q148 150 157 143
+         Q153 161 143 166
+         Q128 173 113 166
+         Q103 161 99 143 Z"
+      fill="#b87945" opacity="0.65"/>
+
+<!-- Bauchunterseite -->
+<path d="M88 177
+         C100 192 113 199 128 199
+         C143 199 156 192 168 177
+         C163 197 149 207 128 211
+         C107 207 93 197 88 177 Z"
+      fill="#a5683c" opacity="0.8"/>
+
+
+  </g>  <!-- Kopf -->
+  <g id="head">
+    <!-- Kopfkontur -->
+    <path d="M94 79
+             C83 70 81 56 88 46
+             C94 35 108 34 117 42
+             Q128 34 139 42
+             C148 34 162 35 168 46
+             C175 56 173 70 162 79
+             C153 90 142 95 128 96
+             C114 95 103 90 94 79 Z"
+          fill="#b87945" stroke="#482d1c" stroke-width="5"
+          stroke-linejoin="round"/><!-- Ohr links -->
+<ellipse cx="96" cy="51" rx="17" ry="19"
+         fill="#b87945" stroke="#482d1c" stroke-width="5"/>
+<ellipse cx="96" cy="52" rx="9" ry="11" fill="#d9a16c"/>
+
+<!-- Ohr rechts -->
+<ellipse cx="160" cy="51" rx="17" ry="19"
+         fill="#b87945" stroke="#482d1c" stroke-width="5"/>
+<ellipse cx="160" cy="52" rx="9" ry="11" fill="#d9a16c"/>
+
+<!-- Kopf etwas flauschiger -->
+<path d="M101 42
+         Q110 36 118 40
+         Q128 34 138 40
+         Q146 36 155 42
+         Q170 55 163 71
+         Q158 83 145 88
+         Q128 94 111 88
+         Q98 83 93 71
+         Q86 55 101 42 Z"
+      fill="#c98a53" stroke="#482d1c" stroke-width="4"
+      stroke-linejoin="round"/>
+
+<!-- Fellspitzen am Hinterkopf -->
+<path d="M110 39
+         Q116 31 122 37
+         L128 29
+         L135 37
+         Q143 31 147 40"
+      fill="#c98a53" stroke="#482d1c" stroke-width="4"
+      stroke-linejoin="round" stroke-linecap="round"/>
+
+
+  </g>  <!-- Linker Arm -->
+  <g id="arm-left">
+    <path d="M84 107
+             C73 109 66 117 60 130
+             L49 149
+             C44 158 48 167 57 168
+             C63 169 67 164 72 157
+             L85 141
+             C94 136 100 124 98 116 Z"
+          fill="#b87945" stroke="#482d1c" stroke-width="5"
+          stroke-linejoin="round"/><!-- Hand -->
+<path d="M51 148
+         C43 151 42 160 48 166
+         C53 171 62 169 66 163
+         L72 154
+         Q65 148 59 148 Z"
+      fill="#c98a53" stroke="#482d1c" stroke-width="4"
+      stroke-linejoin="round"/>
+<path d="M51 160 L55 165 M59 158 L63 162"
+      fill="none" stroke="#482d1c" stroke-width="3"
+      stroke-linecap="round"/>
+
+
+  </g>  <!-- Rechter Arm -->
+  <g id="arm-right">
+    <path d="M172 107
+             C183 109 190 117 196 130
+             L207 149
+             C212 158 208 167 199 168
+             C193 169 189 164 184 157
+             L171 141
+             C162 136 156 124 158 116 Z"
+          fill="#b87945" stroke="#482d1c" stroke-width="5"
+          stroke-linejoin="round"/><!-- Hand -->
+<path d="M205 148
+         C213 151 214 160 208 166
+         C203 171 194 169 190 163
+         L184 154
+         Q191 148 197 148 Z"
+      fill="#c98a53" stroke="#482d1c" stroke-width="4"
+      stroke-linejoin="round"/>
+<path d="M205 160 L201 165 M197 158 L193 162"
+      fill="none" stroke="#482d1c" stroke-width="3"
+      stroke-linecap="round"/>
+
+
+  </g>  <!-- Buschiger Schwanz -->
+  <g id="tail">
+    <path d="M128 192
+             C114 190 106 199 108 211
+             C109 222 119 229 128 225
+             C138 229 148 222 149 211
+             C150 199 142 190 128 192 Z"
+          fill="#e1b17e" stroke="#482d1c" stroke-width="4.5"
+          stroke-linejoin="round"/>
+    <path d="M116 204
+             Q121 198 127 201
+             Q134 196 140 204
+             Q144 211 137 216
+             Q131 222 124 218
+             Q115 216 116 204 Z"
+          fill="#f0c99a"/>
+    <path d="M119 210 Q125 206 130 211
+             M126 217 Q132 212 137 216"
+          fill="none" stroke="#bd8653" stroke-width="3"
+          stroke-linecap="round"/>
+  </g>
+</svg>
