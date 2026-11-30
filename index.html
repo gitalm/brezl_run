@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#78c6e8"><title>Murmeltier-Berglauf</title>
+<link rel="stylesheet" href="./vendor/katex/katex.min.css">
+<script defer src="./vendor/katex/katex.min.js"></script>
+<script defer src="./vendor/katex/contrib/auto-render.min.js"></script>
 <style>
 :root{font-family:system-ui,sans-serif;color:#263629}*{box-sizing:border-box}body{margin:0;background:#d9edce}.page{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px}.topbar,.controls{width:min(100%,900px);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{margin:0;color:#294c31;font-size:clamp(1.25rem,4vw,2rem)}.stats{display:flex;gap:8px}.badge{background:#fff8e8;border:2px solid #d8c99e;border-radius:999px;padding:6px 12px;font-weight:750}
 #game{position:relative;isolation:isolate;overflow:hidden;width:min(100%,900px);height:min(70vh,620px);min-height:390px;border:4px solid #fff8e8;border-radius:22px;background:linear-gradient(#77c8eb 0%,#c6e9e6 43%,#a7c77d 44%,#6e9b55 100%);box-shadow:0 10px 28px #243b2940;touch-action:pan-y}.mountain{position:absolute;inset:0;pointer-events:none}.back{z-index:0;top:14%;height:43%;background:#edf2e6;clip-path:polygon(0 72%,12% 36%,19% 55%,34% 8%,43% 48%,57% 17%,69% 58%,82% 13%,100% 68%,100% 100%,0 100%)}.mid{z-index:0;top:24%;height:38%;background:#8fb485;clip-path:polygon(0 61%,14% 20%,25% 59%,40% 18%,54% 60%,70% 23%,83% 58%,94% 32%,100% 49%,100% 100%,0 100%)}.hill{position:absolute;z-index:0;bottom:0;width:72%;height:46%;pointer-events:none;background:#709451}.hill.left{left:-26%;clip-path:polygon(0 6%,100% 44%,100% 100%,0 100%)}.hill.right{right:-25%;background:#608449;clip-path:polygon(0 47%,100% 0,100% 100%,0 100%)}.sun{position:absolute;z-index:0;top:7%;right:12%;width:58px;height:58px;border-radius:50%;background:#ffe793;box-shadow:0 0 35px #fff5b877}
 #road{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}#road:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#60645e,#85847a 50%,#60645e);clip-path:polygon(46% 42%,54% 42%,100% 100%,0 100%)}.road-dash{position:absolute;z-index:2;background:#f9edc9;border-radius:3px;transform:translateX(-50%);opacity:.9}
 #objects,#player-layer{position:absolute;inset:0;pointer-events:none}#objects{z-index:4}.game-object{position:absolute;transform:translate(-50%,-50%);line-height:1;filter:drop-shadow(0 3px 2px #18251b75);user-select:none}.game-object.brezel{filter:drop-shadow(0 0 10px #ffe375)}#player-layer{z-index:6}#player{position:absolute;bottom:7%;left:50%;width:clamp(66px,13vw,104px);transform:translateX(-50%);transition:left 170ms ease-out;filter:drop-shadow(0 4px 2px #18251b55)}#player-art{width:100%}#player-art svg{display:block;width:100%;height:auto;overflow:visible;animation:bob 520ms ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}#player-art #leg-left,#player-art #leg-right{transform-box:fill-box;animation:legs 380ms ease-in-out infinite alternate}#player-art #leg-left,#player-art #leg-right{transform-origin:50% 0%}#player-art #leg-right{animation-delay:-380ms}@keyframes legs{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}#player-art.hop{animation:hop 240ms ease-out}@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-23px)}}
-.controls{font-size:.92rem}.buttons{display:flex;gap:10px}.buttons button,.main-button{border:0;border-radius:13px;padding:10px 18px;background:#315d3a;color:white;font:inherit;font-weight:800;box-shadow:0 3px 0 #214329;cursor:pointer}.buttons button{font-size:1.25rem;min-width:58px;touch-action:manipulation}.overlay{position:absolute;z-index:10;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#17251db8}.panel{width:min(100%,470px);background:#fff8e8;border:4px solid #e7cf8f;border-radius:20px;padding:22px;text-align:center;box-shadow:0 12px 35px #1118}.panel h2{margin:0 0 8px;color:#315d3a}.panel p{line-height:1.45}.panel select{width:100%;margin:5px 0 14px;padding:10px;border:2px solid #c4b98f;border-radius:10px;background:#fff;font:inherit}.question-options{display:grid;gap:8px;margin-top:14px}.question-options button{border:2px solid #c9bb8e;background:white;padding:10px;border-radius:10px;cursor:pointer;text-align:left;font:inherit}.feedback{min-height:1.5em;font-weight:800}.small{font-size:.86rem;color:#596454}.hidden{display:none!important}button:focus-visible,select:focus-visible{outline:3px solid #e4a900;outline-offset:2px}@media(max-width:520px){.page{padding:8px}#game{min-height:390px;height:67vh;border-radius:16px}.panel{padding:17px}}
+.controls{font-size:.92rem}.buttons{display:flex;gap:10px}.buttons button,.main-button{border:0;border-radius:13px;padding:10px 18px;background:#315d3a;color:white;font:inherit;font-weight:800;box-shadow:0 3px 0 #214329;cursor:pointer}.buttons button{font-size:1.25rem;min-width:58px;touch-action:manipulation}.overlay{position:absolute;z-index:10;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#17251db8}.panel{width:min(100%,470px);background:#fff8e8;border:4px solid #e7cf8f;border-radius:20px;padding:22px;text-align:center;box-shadow:0 12px 35px #1118}.panel h2{margin:0 0 8px;color:#315d3a}.panel p{line-height:1.45}.panel select{width:100%;margin:5px 0 14px;padding:10px;border:2px solid #c4b98f;border-radius:10px;background:#fff;font:inherit}.question-options{display:grid;gap:8px;margin-top:14px}.question-options button{border:2px solid #c9bb8e;background:white;padding:10px;border-radius:10px;cursor:pointer;text-align:left;font:inherit}.feedback{min-height:1.5em;font-weight:800}.question-explanation{margin-top:8px;font-size:.94rem;line-height:1.4}.katex{font-size:1.05em}.small{font-size:.86rem;color:#596454}.hidden{display:none!important}button:focus-visible,select:focus-visible{outline:3px solid #e4a900;outline-offset:2px}@media(max-width:520px){.page{padding:8px}#game{min-height:390px;height:67vh;border-radius:16px}.panel{padding:17px}}
 </style></head>
 <body><main class="page">
 <header class="topbar"><h1>🐿️ Murmeltier-Berglauf</h1><div class="stats" aria-live="polite"><span class="badge">Punkte: <span id="score">0</span></span><span class="badge">Leben: <span id="lives">❤️❤️❤️</span></span></div></header>
 <section id="game" aria-label="Murmeltier-Berglauf-Spiel"><div class="sun"></div><div class="mountain back"></div><div class="mountain mid"></div><div class="hill left"></div><div class="hill right"></div><div id="road"></div><div id="objects"></div><div id="player-layer"><div id="player"><div id="player-art"></div></div></div>
-<div id="start-overlay" class="overlay"><div class="panel"><h2>Auf geht’s, Murmeltier!</h2><p>Weiche Steinböcken, Seilbahnen und E-Bikern aus. Sammle Brezn und knacke Physikaufgaben für Extrapunkte.</p><label for="grade">Jahrgangsstufe</label><select id="grade"><option value="5-6">Jahrgang 5–6</option><option value="7-8">Jahrgang 7–8</option><option value="9-10">Jahrgang 9–10</option></select><button id="start-button" class="main-button">Los geht’s!</button><p id="load-message" class="small">Steuerung: ← / → oder A / D. Am Handy die Pfeiltasten verwenden.</p></div></div>
-<div id="question-overlay" class="overlay hidden"><div class="panel"><h2>🥨 Brezn-Frage!</h2><p id="question-text"></p><div id="question-options" class="question-options"></div><p id="question-feedback" class="feedback" aria-live="polite"></p></div></div>
+<div id="start-overlay" class="overlay"><div class="panel"><h2>Auf geht’s, Murmeltier!</h2><p>Weiche Steinböcken, Seilbahnen und E-Bikern aus. Sammle Brezn und löse Fragen aus Natur und Technik – mit Magnetismus-Schwerpunkt für Jahrgangsstufe 7.</p><label for="grade">Jahrgangsstufe</label><select id="grade"><option value="7" selected>Jahrgangsstufe 7 – Natur und Technik</option><option value="5-6">Jahrgang 5–6</option><option value="7-8">Jahrgang 7–8</option><option value="9-10">Jahrgang 9–10</option></select><button id="start-button" class="main-button">Los geht’s!</button><p id="load-message" class="small">Steuerung: ← / → oder A / D. Am Handy die Pfeiltasten verwenden. Formeln werden mit lokal installiertem KaTeX gesetzt.</p></div></div>
+<div id="question-overlay" class="overlay hidden"><div class="panel"><h2>🥨 Brezn-Frage!</h2><p id="question-text"></p><div id="question-options" class="question-options"></div><p id="question-feedback" class="feedback" aria-live="polite"></p><p id="question-explanation" class="question-explanation"></p></div></div>
 <div id="end-overlay" class="overlay hidden"><div class="panel"><h2 id="end-title">Berglauf geschafft!</h2><p id="end-summary"></p><button id="restart-button" class="main-button">No amoi spielen</button></div></div>
 </section><nav class="controls" aria-label="Spielsteuerung"><span>Wechsle die Bahn und sammle Brezn für Physikaufgaben.</span><div class="buttons"><button id="left-button" aria-label="Nach links">◀</button><button id="right-button" aria-label="Nach rechts">▶</button></div></nav></main>
 <script>
@@ -36,13 +39,66 @@ function loseLife(){lives=Math.max(0,lives-1);$('lives').textContent='❤️'.re
 function addScore(n){score=Math.max(0,score+n);$('score').textContent=score}
 function asList(v){return Array.isArray(v)?v:(v&&Array.isArray(v.questions)?v.questions:[])}
 function getQuestionPool(){
-  const levelMap={'5-6':'jahrgang-5-6','7-8':'jahrgang-7-8','9-10':'jahrgang-9-10'};
+  const levelMap={'5-6':'jahrgang-5-6','7':'jahrgang-7','7-8':'jahrgang-7-8','9-10':'jahrgang-9-10'};
   const levelId=levelMap[grade];
   const level=(questions.levels||[]).find(x=>x.id===levelId);
   return level?asList(level):[];
 }
-function showQuestion(){pool=getQuestionPool();if(!pool.length){addScore(5);return}let available=pool.map((q,i)=>({q,i})).filter(x=>!seen.has(x.i));if(!available.length){seen.clear();available=pool.map((q,i)=>({q,i}))}let chosen=available[Math.floor(Math.random()*available.length)];seen.add(chosen.i);let q=chosen.q;paused=true;$('question-text').textContent=q.prompt||q.question||q.text||'Wähle die richtige Antwort.';$('question-feedback').textContent='';let box=$('question-options');box.innerHTML='';(q.answers||q.options||[]).forEach((answer,i)=>{let b=document.createElement('button');b.textContent=answer;b.addEventListener('click',()=>answerQuestion(i,q));box.appendChild(b)});$('question-overlay').classList.remove('hidden')}
-function answerQuestion(i,q){answered++;let right=Number(q.answerIndex)===i;if(right){correct++;addScore(50);$('question-feedback').textContent='Richtig! 50 Extrapunkte – guad gmacht! '+(q.explanation||'')}else $('question-feedback').textContent='Leider ned ganz. '+(q.explanation||'Weiter geht’s!');$('question-options').querySelectorAll('button').forEach(b=>b.disabled=true);setTimeout(()=>{$('question-overlay').classList.add('hidden');paused=false},900)}
+function renderMath(root){
+  if(window.renderMathInElement){
+    window.renderMathInElement(root,{
+      delimiters:[
+        {left:'\\(',right:'\\)',display:false},
+        {left:'\\[',right:'\\]',display:true}
+      ],
+      throwOnError:false
+    });
+  }
+}
+function showQuestion(){
+  pool=getQuestionPool();
+  if(!pool.length){addScore(5);return}
+  let available=pool.map((q,i)=>({q,i})).filter(x=>!seen.has(x.i));
+  if(!available.length){seen.clear();available=pool.map((q,i)=>({q,i}))}
+  let chosen=available[Math.floor(Math.random()*available.length)];
+  seen.add(chosen.i);
+  let q=chosen.q;
+  paused=true;
+  const questionText=$('question-text');
+  questionText.textContent=q.prompt||q.question||q.text||'Wähle die richtige Antwort.';
+  $('question-feedback').textContent='';
+  $('question-explanation').textContent='';
+  let box=$('question-options');
+  box.innerHTML='';
+  (q.choices||q.options||q.answers||[]).forEach((answer,i)=>{
+    let b=document.createElement('button');
+    b.textContent=answer;
+    b.addEventListener('click',()=>answerQuestion(i,q));
+    box.appendChild(b);
+  });
+  renderMath(questionText);
+  renderMath(box);
+  $('question-overlay').classList.remove('hidden');
+}
+function answerQuestion(i,q){
+  answered++;
+  let right=Number(q.answerIndex)===i;
+  if(right){
+    correct++;
+    addScore(50);
+    $('question-feedback').textContent='Richtig! 50 Extrapunkte – guad gmacht!';
+  }else{
+    $('question-feedback').textContent='Leider ned ganz. Die richtige Antwort ist: '+(q.choices||q.options||q.answers||[])[q.answerIndex]+'.';
+  }
+  $('question-explanation').textContent=q.explanation||'';
+  renderMath($('question-feedback'));
+  renderMath($('question-explanation'));
+  $('question-options').querySelectorAll('button').forEach(b=>b.disabled=true);
+  setTimeout(()=>{
+    $('question-overlay').classList.add('hidden');
+    paused=false;
+  },2600);
+}
 function start(){grade=$('grade').value;score=0;lives=3;lane=1;speed=.035;correct=0;answered=0;seen.clear();items.forEach(o=>o.el.remove());items=[];$('score').textContent='0';$('lives').textContent='❤️❤️❤️';player.style.left='50%';$('start-overlay').classList.add('hidden');$('end-overlay').classList.add('hidden');running=true;paused=false;scormDone=false;initSCORM();last=0;spawn=0;requestAnimationFrame(loop)}
 function endGame(completed){if(!running)return;running=false;$('end-title').textContent=completed?'Berglauf geschafft!':'Da war a Hindernis!';$('end-summary').textContent=`Dein Punktestand: ${score}. Richtig gelöste Physikaufgaben: ${correct} von ${answered}.`;$('end-overlay').classList.remove('hidden');finishSCORM(answered>0&&correct===answered?'passed':'completed')}
 function loop(t){if(!running)return;if(!last)last=t;let dt=Math.min(40,t-last);last=t;if(!paused){drawRoad(dt);spawn+=dt;if(spawn>Math.max(700,1350-score*.8)){spawnObject();spawn=0}updateObjects(dt);speed=Math.min(.06,.035+score*.00002);if(score>=500)endGame(true)}if(running)requestAnimationFrame(loop)}
