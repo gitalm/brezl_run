@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wastl, d’Brezn und d’Berg</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e8f4f6; color: #18313a; text-align: center; }
+    header { padding: 14px 12px 8px; }
+    h1 { margin: 0; font-size: clamp(1.45rem, 4vw, 2.2rem); }
+    .hint { margin: 6px auto 10px; max-width: 720px; }
+    #hud { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 8px; font-weight: 700; }
+    .badge { background: white; border-radius: 999px; padding: 7px 13px; box-shadow: 0 2px 8px #18313a1a; }
+    #game { display: block; width: min(100%, 900px); height: min(67vh, 620px); min-height: 390px; margin: 0 auto; border: 4px solid #fff; border-radius: 18px; box-shadow: 0 8px 24px #18313a25; background: #bde9ef; }
+    #message { min-height: 2em; padding: 9px; font-weight: 650; }
+    button { border: 0; border-radius: 12px; padding: 11px 18px; background: #176b54; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #105640; }
+    #quiz { position: fixed; inset: 0; display: none; place-items: center; padding: 18px; background: #102a35aa; }
+    #quizCard { max-width: 520px; width: 100%; background: #fff; border-radius: 20px; padding: 22px; box-shadow: 0 12px 40px #0004; }
+    #quizCard h2 { margin-top: 0; }
+    #answers { display: grid; gap: 9px; }
+    #answers button { background: #e9f4f1; color: #173c31; border: 2px solid #c5e2d8; text-align: left; }
+    #answers button:hover { background: #d5eee4; }
+    .small { font-size: .92rem; }
+    @media (max-width: 600px) { #game { min-height: 360px; height: 60vh; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🐿️ Wastl, d’Brezn und d’Berg</h1>
+    <p class="hint">Hilf dem Murmeltier durch d’Berg! Weich den Steinböcken, Seilbahnen und E-Bikern aus. Sammel Brezn und knack a Physik-Frag.</p>
+    <div id="hud">
+      <span class="badge">Punkte: <span id="score">0</span></span>
+      <span class="badge">Leben: <span id="lives">❤️❤️❤️</span></span>
+      <span class="badge">Bahn: ← → oder A / D</span>
+    </div>
+  </header>
+  <canvas id="game" aria-label="Laufspiel mit drei Bahnen"></canvas>
+  <div id="message">Drück auf „Los geht’s!“ – dann geht’s aufi auf’n Berg.</div>
+  <button id="start">Los geht’s!</button>
+
+  <div id="quiz" role="dialog" aria-modal="true" aria-labelledby="question">
+    <div id="quizCard">
+      <h2>🥨 A Brezn! Zeit für a Physik-Frag.</h2>
+      <p id="question"></p>
+      <div id="answers"></div>
+      <p id="feedback" aria-live="polite"></p>
+    </div>
+  </div>
+<script>
+(() => {
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const scoreEl = document.getElementById('score');
+  const livesEl = document.getElementById('lives');
+  const messageEl = document.getElementById('message');
+  const startBtn = document.getElementById('start');
+  const quizEl = document.getElementById('quiz');
+  const questionEl = document.getElementById('question');
+  const answersEl = document.getElementById('answers');
+  const feedbackEl = document.getElementById('feedback');
+
+  const questions = [
+    { q: 'Wastl lafft 100 Meter in 20 Sekunden. Wie schnell is er im Durchschnitt?', a: ['2 m/s', '5 m/s', '20 m/s'], correct: 1, explain: 'Geschwindigkeit = Strecke ÷ Zeit: 100 m ÷ 20 s = 5 m/s.' },
+    { q: 'Was passiert mit am Schlitten, wenn ma ihn stärker anschiebt?', a: ['Er beschleunigt stärker.', 'Sei Masse verschwindet.', 'Er bleibt sicher steh’n.'], correct: 0, explain: 'A stärkere Kraft kann die Beschleunigung erhöhen.' },
+    { q: 'Wos für Energie hat a Stein, der oben am Berg liegt?', a: ['Lageenergie.', 'Schallenergie.', 'Gar koane Energie.'], correct: 0, explain: 'Wegen seiner Höhe hat der Stein Lageenergie.' },
+    { q: 'Wos misst ma in Kilogramm?', a: ['Die Masse.', 'Die Geschwindigkeit.', 'Die Zeit.'], correct: 0, explain: 'Kilogramm is die Einheit für d’Masse.' },
+    { q: 'Wenn a E-Biker bergab schneller wird, wos nimmt dann zu?', a: ['Sei Geschwindigkeit.', 'Sei Masse.', 'Die Bergeshöhe.'], correct: 0, explain: 'Beim Beschleunigen wird die Geschwindigkeit größer.' }
+  ];
+  const types = ['Steinbock', 'Seilbahn', 'E-Biker'];
+  let w = 0, h = 0, dpr = 1;
+  let lane = 1, objects = [], score = 0, lives = 3;
+  let running = false, lastTime = 0, spawnTimer = 0, elapsed = 0, quizIndex = 0;
+  let skyOffset = 0;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = rect.width; h = rect.height;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  window.addEventListener('resize', resize);
+  const laneX = i => w * (0.22 + i * 0.28);
+  const playerY = () => h - 82;
+
+  function draw() {
+    if (!w || !h) return;
+    // Himmel und ferne Bergkette
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#8dd5e4'); sky.addColorStop(0.62, '#e4f3d7'); sky.addColorStop(1, '#8fc878');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#79b8aa';
+    ctx.beginPath(); ctx.moveTo(0, h*.48); ctx.lineTo(w*.16, h*.18); ctx.lineTo(w*.28, h*.43); ctx.lineTo(w*.48, h*.12); ctx.lineTo(w*.67, h*.43); ctx.lineTo(w*.83, h*.21); ctx.lineTo(w, h*.46); ctx.lineTo(w,h); ctx.lineTo(0,h); ctx.fill();
+    ctx.fillStyle = '#f7fff0';
+    for (const p of [[.16,.18],[.48,.12],[.83,.21]]) {
+      ctx.beginPath(); ctx.moveTo(w*p[0],h*p[1]); ctx.lineTo(w*(p[0]-.07),h*(p[1]+.12)); ctx.lineTo(w*p[0],h*(p[1]+.09)); ctx.lineTo(w*(p[0]+.07),h*(p[1]+.12)); ctx.fill();
+    }
+    // Wiesenpfad mit drei Laufbahnen
+    ctx.fillStyle = '#7fac56'; ctx.beginPath(); ctx.moveTo(w*.18,h*.36); ctx.lineTo(w*.82,h*.36); ctx.lineTo(w*.98,h); ctx.lineTo(w*.02,h); ctx.fill();
+    ctx.strokeStyle = '#d9e9b8'; ctx.lineWidth = 3; ctx.setLineDash([15, 14]);
+    ctx.beginPath(); ctx.moveTo(w*.405,h*.36); ctx.lineTo(w*.34,h); ctx.moveTo(w*.595,h*.36); ctx.lineTo(w*.66,h); ctx.stroke(); ctx.setLineDash([]);
+    // Kleine Blumen am Weg
+    for (let i=0;i<10;i++) { const yy = ((i*79 + skyOffset*0.5) % (h+20)); const xx = i%2 ? w*.08 : w*.91; ctx.font='18px sans-serif'; ctx.fillText(i%3?'🌼':'🌲', xx, yy); }
+    // Hindernisse und Brezn
+    for (const o of objects) {
+      ctx.font = `${Math.max(28, Math.min(42, w*.055))}px sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const icon = o.type === 'Brezn' ? '🥨' : o.type === 'Steinbock' ? '🐐' : o.type === 'Seilbahn' ? '🚠' : '🚵';
+      ctx.fillText(icon, laneX(o.lane), o.y);
+      ctx.font = '12px system-ui'; ctx.fillStyle = '#18313a';
+      ctx.fillText(o.type, laneX(o.lane), o.y + 27);
+    }
+    // Wastl
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `${Math.max(40, Math.min(58, w*.075))}px sans-serif`;
+    ctx.fillText('🐿️', laneX(lane), playerY());
+  }
+
+  function update(dt) {
+    elapsed += dt; skyOffset = (skyOffset + dt*35) % h;
+    const speed = 205 + Math.min(180, elapsed*5);
+    spawnTimer += dt;
+    const spawnEvery = Math.max(.62, 1.12 - elapsed*.006);
+    if (spawnTimer >= spawnEvery) {
+      spawnTimer = 0;
+      const objectLane = Math.floor(Math.random()*3);
+      const isPretzel = Math.random() < .24;
+      objects.push({ lane: objectLane, y: -35, type: isPretzel ? 'Brezn' : types[Math.floor(Math.random()*types.length)], checked: false });
+    }
+    for (const o of objects) {
+      o.y += speed*dt;
+      if (!o.checked && o.lane === lane && Math.abs(o.y-playerY()) < 38) {
+        o.checked = true;
+        if (o.type === 'Brezn') { objects = objects.filter(x => x !== o); showQuiz(); return; }
+        lives--; livesEl.textContent = '❤️'.repeat(lives) || '—';
+        messageEl.textContent = `Auweh! Da war a ${o.type} im Weg. Pass auf d’Leben auf!`;
+        if (lives <= 0) { endGame(); return; }
+      }
+    }
+    objects = objects.filter(o => o.y < h+55);
+    score += dt * 2;
+    scoreEl.textContent = Math.floor(score);
+  }
+
+  function loop(time) {
+    if (!running) return;
+    const dt = Math.min((time-lastTime)/1000 || 0, .04); lastTime = time;
+    update(dt); draw();
+    if (running) requestAnimationFrame(loop);
+  }
+  function showQuiz() {
+    running = false;
+    quizIndex = Math.floor(Math.random()*questions.length);
+    const item = questions[quizIndex];
+    questionEl.textContent = item.q; feedbackEl.textContent = '';
+    answersEl.innerHTML = '';
+    item.a.forEach((answer, i) => {
+      const b = document.createElement('button'); b.textContent = `${String.fromCharCode(65+i)}: ${answer}`;
+      b.addEventListener('click', () => answerQuiz(i)); answersEl.appendChild(b);
+    });
+    quizEl.style.display = 'grid';
+  }
+  function answerQuiz(index) {
+    const item = questions[quizIndex];
+    if (index === item.correct) {
+      score += 50; scoreEl.textContent = Math.floor(score);
+      feedbackEl.textContent = `Sauber! +50 Punkte. ${item.explain}`;
+      messageEl.textContent = 'Guad gmacht! Weiter geht’s – aufi auf’n Berg!';
+    } else {
+      feedbackEl.textContent = `Des war leider ned richtig. ${item.explain}`;
+      messageEl.textContent = 'Ned schlimm – beim nächsten Brezn-Joker packst as!';
+    }
+    answersEl.querySelectorAll('button').forEach(b => b.disabled = true);
+    setTimeout(() => { quizEl.style.display = 'none'; if (lives > 0) { running = true; lastTime = performance.now(); requestAnimationFrame(loop); } }, 1700);
+  }
+  function endGame() {
+    running = false;
+    messageEl.textContent = `Aus is! Wastl hat ${Math.floor(score)} Punkte gschafft. Drück auf „No amoi“, wennst weiterspielen magst.`;
+    startBtn.textContent = 'No amoi!'; startBtn.style.display = 'inline-block';
+  }
+  function startGame() {
+    lane = 1; objects = []; score = 0; lives = 3; elapsed = 0; spawnTimer = 0;
+    scoreEl.textContent = '0'; livesEl.textContent = '❤️❤️❤️';
+    messageEl.textContent = 'Auf geht’s! Weich aus und schnapp da d’Brezn!';
+    startBtn.style.display = 'none'; quizEl.style.display = 'none';
+    running = true; lastTime = performance.now(); requestAnimationFrame(loop);
+  }
+  function move(dir) { if (running) lane = Math.max(0, Math.min(2, lane+dir)); }
+  document.addEventListener('keydown', e => {
+    if (['ArrowLeft','ArrowRight','a','A','d','D'].includes(e.key)) e.preventDefault();
+    if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') move(-1);
+    if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') move(1);
+  });
+  let touchStartX = null;
+  canvas.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, {passive:true});
+  canvas.addEventListener('touchend', e => {
+    if (touchStartX === null) return;
+    const diff = e.changedTouches[0].clientX-touchStartX;
+    if (Math.abs(diff)>25) move(diff<0?-1:1);
+    touchStartX = null;
+  }, {passive:true});
+  startBtn.addEventListener('click', startGame);
+  resize();
+})();
+</script>
+</body>
+</html>
