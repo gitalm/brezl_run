@@ -1,0 +1,224 @@
+{
+  "questions": [
+    {
+      "prompt": "🧲 Welche Stoffe werden von einem gewöhnlichen Magneten besonders stark angezogen?",
+      "choices": [
+        "Eisen, Nickel und Kobalt",
+        "Holz, Glas und Papier",
+        "Kupfer, Aluminium und Kunststoff",
+        "Wasser, Sand und Luft"
+      ],
+      "answerIndex": 0,
+      "explanation": "Eisen, Nickel und Kobalt gehören zu den ferromagnetischen Stoffen. Sie werden stark von Magneten angezogen."
+    },
+    {
+      "prompt": "🧭 Wie heißen die beiden Pole eines Stabmagneten?",
+      "choices": [
+        "Ostpol und Westpol",
+        "Pluspol und Minuspol",
+        "Nordpol und Südpol",
+        "Innenpol und Außenpol"
+      ],
+      "answerIndex": 2,
+      "explanation": "Ein Stabmagnet besitzt einen Nordpol und einen Südpol."
+    },
+    {
+      "prompt": "🤝 Was passiert, wenn man Nordpol und Südpol zweier Magnete einander nähert?",
+      "choices": [
+        "Sie ziehen sich an.",
+        "Sie stoßen sich ab.",
+        "Beide Magnete verlieren sofort ihren Magnetismus.",
+        "Es passiert grundsätzlich nichts."
+      ],
+      "answerIndex": 0,
+      "explanation": "Ungleichnamige Pole – Nordpol und Südpol – ziehen sich an."
+    },
+    {
+      "prompt": "↔️ Was passiert, wenn zwei Nordpole einander gegenüberstehen?",
+      "choices": [
+        "Sie ziehen sich an.",
+        "Sie stoßen sich ab.",
+        "Sie werden zu Südpolen.",
+        "Sie verschwinden."
+      ],
+      "answerIndex": 1,
+      "explanation": "Gleichnamige Magnetpole stoßen sich ab. Das gilt für Nordpol–Nordpol und Südpol–Südpol."
+    },
+    {
+      "prompt": "🌍 Warum richtet sich eine frei drehbare Kompassnadel ungefähr in Nord-Süd-Richtung aus?",
+      "choices": [
+        "Sie wird vom Mond angezogen.",
+        "Sie richtet sich am Magnetfeld der Erde aus.",
+        "Sie zeigt immer zur Sonne.",
+        "Sie wird durch den Wind gedreht."
+      ],
+      "answerIndex": 1,
+      "explanation": "Die Kompassnadel ist ein kleiner Magnet. Sie richtet sich am Magnetfeld der Erde aus."
+    },
+    {
+      "prompt": "🧭 Welches Ende der Kompassnadel zeigt ungefähr nach Norden?",
+      "choices": [
+        "Das als Nordpol markierte Ende",
+        "Das Ende ohne Magnetwirkung",
+        "Immer das schwerere Ende",
+        "Das Ende, das nach unten zeigt"
+      ],
+      "answerIndex": 0,
+      "explanation": "Das Nordpol-Ende der Kompassnadel zeigt ungefähr in Richtung geografischer Norden."
+    },
+    {
+      "prompt": "🧲 Was bezeichnet man als ferromagnetischen Stoff?",
+      "choices": [
+        "Einen Stoff, der besonders stark magnetisch angezogen werden kann.",
+        "Einen Stoff, der immer durchsichtig ist.",
+        "Einen Stoff, der keinen elektrischen Strom leitet.",
+        "Einen Stoff, der grundsätzlich von Magneten abgestoßen wird."
+      ],
+      "answerIndex": 0,
+      "explanation": "Ferromagnetische Stoffe wie Eisen können stark von Magneten angezogen und selbst magnetisiert werden."
+    },
+    {
+      "prompt": "🪵 Ein Magnet wird an ein Stück Holz gehalten. Was beobachtet man normalerweise?",
+      "choices": [
+        "Das Holz wird stark angezogen.",
+        "Das Holz wird abgestoßen.",
+        "Das Holz wird normalerweise nicht merklich angezogen.",
+        "Das Holz wird sofort magnetisch."
+      ],
+      "answerIndex": 2,
+      "explanation": "Holz ist nicht ferromagnetisch. Ein gewöhnlicher Magnet zieht es nicht merklich an."
+    },
+    {
+      "prompt": "🧲 Was geschieht, wenn man einen Stabmagneten in zwei Teile zerbricht?",
+      "choices": [
+        "Ein Teil ist nur Nordpol, der andere nur Südpol.",
+        "Es entstehen zwei kleinere Magnete mit je einem Nord- und Südpol.",
+        "Der Magnetismus verschwindet immer vollständig.",
+        "Beide Teile haben nur noch einen Südpol."
+      ],
+      "answerIndex": 1,
+      "explanation": "Auch die Bruchstücke besitzen wieder jeweils einen Nordpol und einen Südpol. Einzelne Magnetpole erhält man dadurch nicht."
+    },
+    {
+      "prompt": "🌀 Wo ist das Magnetfeld eines Stabmagneten besonders stark?",
+      "choices": [
+        "An den Polen",
+        "Genau in der Mitte des Magneten",
+        "Weit entfernt vom Magneten",
+        "Überall gleich stark"
+      ],
+      "answerIndex": 0,
+      "explanation": "Das Magnetfeld ist an den beiden Polen eines Stabmagneten besonders stark."
+    },
+    {
+      "prompt": "📍 Wie kann man das Magnetfeld eines Magneten sichtbar machen?",
+      "choices": [
+        "Mit Eiswürfeln",
+        "Mit Eisenfeilspänen",
+        "Mit Zucker",
+        "Mit Wasserfarbe allein"
+      ],
+      "answerIndex": 1,
+      "explanation": "Eisenfeilspäne richten sich im Magnetfeld aus und machen so den Verlauf des Feldes sichtbar."
+    },
+    {
+      "prompt": "🧭 Was zeigt eine Kompassnadel an?",
+      "choices": [
+        "Die Windrichtung",
+        "Die Richtung des Magnetfeldes am Ort des Kompasses",
+        "Die Temperatur",
+        "Die Entfernung zum nächsten Magneten"
+      ],
+      "answerIndex": 1,
+      "explanation": "Eine Kompassnadel richtet sich entlang des örtlichen Magnetfeldes aus."
+    },
+    {
+      "prompt": "🔩 Welcher Gegenstand lässt sich normalerweise von einem Magneten anziehen?",
+      "choices": [
+        "Ein Eisennagel",
+        "Ein Holzstift",
+        "Ein Glasstein",
+        "Ein Stück Papier"
+      ],
+      "answerIndex": 0,
+      "explanation": "Ein Eisennagel besteht überwiegend aus Eisen und wird deshalb von einem Magneten angezogen."
+    },
+    {
+      "prompt": "⚡ Woraus besteht ein einfacher Elektromagnet?",
+      "choices": [
+        "Aus einer Drahtspule, durch die Strom fließt, oft mit Eisenkern",
+        "Aus einem Holzstab mit Papier",
+        "Aus zwei Kompassnadeln",
+        "Aus einer Glasscheibe und einem Spiegel"
+      ],
+      "answerIndex": 0,
+      "explanation": "Wenn elektrischer Strom durch eine Drahtspule fließt, entsteht ein Magnetfeld. Ein Eisenkern verstärkt die Wirkung häufig."
+    },
+    {
+      "prompt": "🔌 Was passiert bei einem einfachen Elektromagneten, wenn der Strom ausgeschaltet wird?",
+      "choices": [
+        "Das Magnetfeld der Spule verschwindet weitgehend.",
+        "Der Elektromagnet wird automatisch stärker.",
+        "Die Spule wird zu einem Dauermagneten.",
+        "Der Nordpol wird zu einem Pluspol."
+      ],
+      "answerIndex": 0,
+      "explanation": "Das Magnetfeld der stromdurchflossenen Spule besteht nicht mehr, wenn der Strom ausgeschaltet wird. Ein Eisenkern kann allerdings etwas Restmagnetismus behalten."
+    },
+    {
+      "prompt": "🧲 Welche Aussage über Magnetpole ist richtig?",
+      "choices": [
+        "Ein Magnet besitzt immer mindestens einen Nord- und einen Südpol.",
+        "Ein Magnet hat immer nur einen Nordpol.",
+        "Ein Magnet hat immer vier Pole.",
+        "Magnetpole gibt es nur bei Kompassen."
+      ],
+      "answerIndex": 0,
+      "explanation": "Bei gewöhnlichen Magneten treten Nordpol und Südpol immer gemeinsam auf."
+    },
+    {
+      "prompt": "🧪 Welches Material ist nicht ferromagnetisch?",
+      "choices": [
+        "Eisen",
+        "Nickel",
+        "Kobalt",
+        "Kupfer"
+      ],
+      "answerIndex": 3,
+      "explanation": "Kupfer ist nicht ferromagnetisch. Eisen, Nickel und Kobalt sind typische ferromagnetische Stoffe."
+    },
+    {
+      "prompt": "🧲 Zwei Magnete ziehen sich an. Welche Polkombination kann dabei einander gegenüberstehen?",
+      "choices": [
+        "Nordpol und Nordpol",
+        "Südpol und Südpol",
+        "Nordpol und Südpol",
+        "Zwei gleichnamige Pole"
+      ],
+      "answerIndex": 2,
+      "explanation": "Ungleichnamige Pole ziehen sich an. Daher können sich Nordpol und Südpol gegenüberstehen."
+    },
+    {
+      "prompt": "🌐 Was versteht man unter einem Magnetfeld?",
+      "choices": [
+        "Den Bereich, in dem magnetische Kräfte wirken können",
+        "Die Farbe eines Magneten",
+        "Die Masse eines Magneten",
+        "Die Temperatur im Inneren eines Magneten"
+      ],
+      "answerIndex": 0,
+      "explanation": "Ein Magnetfeld ist der Raum um einen Magneten oder einen stromdurchflossenen Leiter, in dem magnetische Wirkungen auftreten."
+    },
+    {
+      "prompt": "🧭 Warum sollte man einen Kompass nicht direkt neben einen starken Magneten legen?",
+      "choices": [
+        "Der Magnet kann die Kompassnadel ablenken.",
+        "Der Kompass wird dadurch schwerer.",
+        "Die Nadel beginnt zu leuchten.",
+        "Der Kompass misst dann die Temperatur."
+      ],
+      "answerIndex": 0,
+      "explanation": "Das Magnetfeld des nahen Magneten beeinflusst die Kompassnadel und kann ihre Ausrichtung verändern."
+    }
+  ]
+}

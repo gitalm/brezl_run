@@ -1,0 +1,224 @@
+{
+  "questions": [
+    {
+      "prompt": "🔢 Welche Zahl gehört zu den natürlichen Zahlen? (Hier gilt: ℕ = {0, 1, 2, 3, …})",
+      "choices": [
+        "−4",
+        "2",
+        "−1",
+        "−3"
+      ],
+      "answerIndex": 1,
+      "explanation": "Natürliche Zahlen sind hier 0, 1, 2, 3, … . Negative Zahlen gehören nicht dazu."
+    },
+    {
+      "prompt": "➖ Welche Zahl ist eine ganze, aber keine natürliche Zahl?",
+      "choices": [
+        "5",
+        "0",
+        "−7",
+        "12"
+      ],
+      "answerIndex": 2,
+      "explanation": "−7 ist eine ganze Zahl. Sie ist negativ und gehört deshalb nicht zu den natürlichen Zahlen."
+    },
+    {
+      "prompt": "🧮 Welche Zahlenmenge enthält auch negative ganze Zahlen?",
+      "choices": [
+        "ℕ",
+        "ℤ",
+        "Nur die Primzahlen",
+        "Nur die geraden Zahlen"
+      ],
+      "answerIndex": 1,
+      "explanation": "Die ganzen Zahlen ℤ enthalten die negativen ganzen Zahlen, die 0 und die positiven ganzen Zahlen."
+    },
+    {
+      "prompt": "🌱 Welche Aussage über die natürlichen Zahlen ℕ ist richtig? (ℕ = {0, 1, 2, …})",
+      "choices": [
+        "Sie enthalten alle negativen Zahlen.",
+        "Sie enthalten keine 0.",
+        "Sie enthalten 0 und alle positiven ganzen Zahlen.",
+        "Sie enthalten nur gerade Zahlen."
+      ],
+      "answerIndex": 2,
+      "explanation": "In dieser Aufgabe ist 0 ausdrücklich Teil der natürlichen Zahlen. Dazu kommen 1, 2, 3 und so weiter."
+    },
+    {
+      "prompt": "⭐ Welche Zahl ist eine Primzahl?",
+      "choices": [
+        "9",
+        "11",
+        "15",
+        "21"
+      ],
+      "answerIndex": 1,
+      "explanation": "11 hat genau zwei positive Teiler: 1 und 11. Deshalb ist 11 eine Primzahl."
+    },
+    {
+      "prompt": "🔍 Warum ist die Zahl 13 eine Primzahl?",
+      "choices": [
+        "Weil sie ungerade ist.",
+        "Weil sie größer als 10 ist.",
+        "Weil sie genau zwei positive Teiler hat.",
+        "Weil sie durch 3 teilbar ist."
+      ],
+      "answerIndex": 2,
+      "explanation": "Eine Primzahl hat genau zwei positive Teiler: 1 und sich selbst. Das gilt für 13."
+    },
+    {
+      "prompt": "🚫 Welche Zahl ist keine Primzahl?",
+      "choices": [
+        "2",
+        "3",
+        "17",
+        "21"
+      ],
+      "answerIndex": 3,
+      "explanation": "21 ist durch 3 und 7 teilbar. Sie hat also mehr als zwei positive Teiler."
+    },
+    {
+      "prompt": "💡 Welche Aussage zur Zahl 1 stimmt?",
+      "choices": [
+        "1 ist eine Primzahl.",
+        "1 ist keine Primzahl.",
+        "1 ist eine negative Zahl.",
+        "1 ist keine natürliche Zahl."
+      ],
+      "answerIndex": 1,
+      "explanation": "Eine Primzahl hat genau zwei positive Teiler. Die 1 hat nur einen positiven Teiler, nämlich 1."
+    },
+    {
+      "prompt": "🧩 Welche Zahl ist durch 2 teilbar und größer als 2?",
+      "choices": [
+        "2",
+        "7",
+        "14",
+        "15"
+      ],
+      "answerIndex": 2,
+      "explanation": "14 ist gerade und durch 2 teilbar. Sie ist größer als 2."
+    },
+    {
+      "prompt": "🔢 Welche Zahl gehört zu ℤ, aber nicht zu ℕ? (ℕ = {0, 1, 2, …})",
+      "choices": [
+        "8",
+        "0",
+        "−12",
+        "23"
+      ],
+      "answerIndex": 2,
+      "explanation": "−12 ist eine ganze Zahl, aber keine natürliche Zahl, weil sie negativ ist."
+    },
+    {
+      "prompt": "📦 Welche Menge ist eine Teilmenge der ganzen Zahlen ℤ?",
+      "choices": [
+        "Die natürlichen Zahlen ℕ",
+        "Alle Dezimalzahlen",
+        "Alle Brüche",
+        "Alle Messwerte"
+      ],
+      "answerIndex": 0,
+      "explanation": "Jede natürliche Zahl ist auch eine ganze Zahl. Deshalb gilt ℕ ⊂ ℤ."
+    },
+    {
+      "prompt": "🧠 Welche Zahl hat genau zwei positive Teiler?",
+      "choices": [
+        "1",
+        "8",
+        "19",
+        "27"
+      ],
+      "answerIndex": 2,
+      "explanation": "19 ist nur durch 1 und 19 ohne Rest teilbar. Daher hat sie genau zwei positive Teiler."
+    },
+    {
+      "prompt": "➕ Welche Zahl ist weder positiv noch negativ?",
+      "choices": [
+        "−1",
+        "0",
+        "1",
+        "10"
+      ],
+      "answerIndex": 1,
+      "explanation": "Die 0 ist weder positiv noch negativ."
+    },
+    {
+      "prompt": "🎯 Welche Liste enthält ausschließlich ganze Zahlen?",
+      "choices": [
+        "−3; 0; 8",
+        "−2; 1,5; 4",
+        "0,2; 3; 5",
+        "½; 2; 7"
+      ],
+      "answerIndex": 0,
+      "explanation": "−3, 0 und 8 sind ganze Zahlen. Dezimalzahlen und Brüche wie 1,5 oder ½ sind keine ganzen Zahlen."
+    },
+    {
+      "prompt": "🌟 Welche der folgenden Zahlen ist die kleinste ganze Zahl?",
+      "choices": [
+        "−8",
+        "−3",
+        "0",
+        "4"
+      ],
+      "answerIndex": 0,
+      "explanation": "Bei negativen Zahlen ist die Zahl mit dem größeren Abstand zu 0 kleiner. Daher ist −8 die kleinste Zahl."
+    },
+    {
+      "prompt": "🔎 Welche Zahl ist eine zusammengesetzte Zahl, also keine Primzahl und größer als 1?",
+      "choices": [
+        "5",
+        "7",
+        "13",
+        "15"
+      ],
+      "answerIndex": 3,
+      "explanation": "15 hat neben 1 und 15 auch die Teiler 3 und 5. Sie ist deshalb keine Primzahl."
+    },
+    {
+      "prompt": "🧮 Welche Aussage ist richtig?",
+      "choices": [
+        "Jede natürliche Zahl ist auch eine ganze Zahl.",
+        "Jede ganze Zahl ist natürlich.",
+        "Jede Primzahl ist gerade.",
+        "0 ist eine Primzahl."
+      ],
+      "answerIndex": 0,
+      "explanation": "Die natürlichen Zahlen sind in den ganzen Zahlen enthalten. Negative ganze Zahlen sind dagegen nicht natürlich."
+    },
+    {
+      "prompt": "⚖️ Welche Zahl liegt auf der Zahlengeraden weiter links als −2?",
+      "choices": [
+        "−1",
+        "0",
+        "3",
+        "−5"
+      ],
+      "answerIndex": 3,
+      "explanation": "Auf der Zahlengeraden liegen kleinere Zahlen weiter links. −5 ist kleiner als −2."
+    },
+    {
+      "prompt": "🔢 Welche Zahl ist die einzige gerade Primzahl?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "answerIndex": 2,
+      "explanation": "2 ist durch 1 und 2 teilbar. Jede andere gerade Zahl größer als 2 hat zusätzlich den Teiler 2 und ist daher keine Primzahl."
+    },
+    {
+      "prompt": "🧩 Welche Aussage über die Zahl −6 stimmt?",
+      "choices": [
+        "Sie ist eine natürliche Zahl.",
+        "Sie ist eine ganze Zahl.",
+        "Sie ist eine Primzahl.",
+        "Sie ist positiv."
+      ],
+      "answerIndex": 1,
+      "explanation": "−6 gehört zu den ganzen Zahlen ℤ. Primzahlen werden als positive natürliche Zahlen größer als 1 betrachtet."
+    }
+  ]
+}
