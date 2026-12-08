@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Laufendes Rentier</title>
+  <desc id="desc">Ein freundliches, braunes Rentier mit roter Nase und großem Geweih. Beine und Arme schwingen, das Geweih wippt beim Laufen.</desc>
+  <style>
+    #leg-left, #leg-right, #arm-left, #arm-right, #tail, #body, #head { transform-box: fill-box; }
+    #leg-left { transform-origin: 50% 10%; animation: runA .42s ease-in-out infinite alternate; }
+    #leg-right { transform-origin: 50% 10%; animation: runB .42s ease-in-out infinite alternate; }
+    #arm-left { transform-origin: 90% 15%; animation: armA .42s ease-in-out infinite alternate; }
+    #arm-right { transform-origin: 10% 15%; animation: armB .42s ease-in-out infinite alternate; }
+    #tail { transform-origin: 50% 70%; animation: antlerWiggle .36s ease-in-out infinite alternate; }
+    #body { transform-origin: 50% 55%; animation: bounce .21s ease-in-out infinite alternate; }
+    #head { transform-origin: 50% 85%; animation: headBob .42s ease-in-out infinite alternate; }
+    @keyframes runA { from { transform: rotate(-27deg); } to { transform: rotate(27deg); } }
+    @keyframes runB { from { transform: rotate(27deg); } to { transform: rotate(-27deg); } }
+    @keyframes armA { from { transform: rotate(20deg); } to { transform: rotate(-20deg); } }
+    @keyframes armB { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+    @keyframes antlerWiggle { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+    @keyframes bounce { from { transform: translateY(-1px); } to { transform: translateY(3px); } }
+    @keyframes headBob { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      #leg-left, #leg-right, #arm-left, #arm-right, #tail, #body, #head { animation: none; }
+    }
+  </style>
+
+  <!-- Hinteres linkes Bein -->
+  <g id="leg-left">
+    <path d="M99 175 C90 181 82 193 77 207 L67 222 C61 232 68 241 81 241 L99 238 C110 236 114 224 112 214 L115 189 Z" fill="#8b542f" stroke="#482d1c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M78 207 C70 215 65 224 67 231 C69 238 78 240 88 238 L101 235 C108 232 111 224 108 216 L104 209 Z" fill="#c18a57" stroke="#482d1c" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M76 228 L79 233 M87 228 L90 233 M98 226 L101 230" stroke="#482d1c" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Hinteres rechtes Bein -->
+  <g id="leg-right">
+    <path d="M157 175 C166 181 174 193 179 207 L189 222 C195 232 188 241 175 241 L157 238 C146 236 142 224 144 214 L141 189 Z" fill="#8b542f" stroke="#482d1c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M178 207 C186 215 191 224 189 231 C187 238 178 240 168 238 L155 235 C148 232 145 224 148 216 L152 209 Z" fill="#c18a57" stroke="#482d1c" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M180 228 L177 233 M169 228 L166 233 M158 226 L155 230" stroke="#482d1c" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Körper -->
+  <g id="body">
+    <path d="M128 85 C101 84 80 98 72 119 C64 140 67 166 78 185 C88 204 105 215 128 218 C151 215 168 204 178 185 C189 166 192 140 184 119 C176 98 155 84 128 85 Z" fill="#9a6038" stroke="#482d1c" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M93 107 C82 123 81 145 87 160 C93 174 105 181 116 183 C126 186 130 186 140 183 C151 181 163 174 169 160 C175 145 174 123 163 107 C151 97 140 94 128 94 C116 94 105 97 93 107 Z" fill="#bd8250"/>
+    <path d="M94 111 C105 103 116 100 128 100 C140 100 151 103 162 111 C154 121 146 127 128 127 C110 127 102 121 94 111 Z" fill="#d5a477" opacity=".8"/>
+    <!-- helle Brust -->
+    <path d="M111 153 Q128 164 145 153 L160 184 Q146 205 128 208 Q110 205 96 184 Z" fill="#e8d2b4" stroke="#80502f" stroke-width="2"/>
+    <!-- kleine weiße Flecken -->
+    <g fill="#f3dfc5" opacity=".95">
+      <ellipse cx="93" cy="151" rx="3" ry="5"/><ellipse cx="104" cy="169" rx="3" ry="5"/>
+      <ellipse cx="162" cy="151" rx="3" ry="5"/><ellipse cx="152" cy="169" rx="3" ry="5"/>
+    </g>
+  </g>
+
+  <!-- Kopf mit Schnauze und Ohren -->
+  <g id="head">
+    <path d="M94 79 C83 70 81 56 88 46 C94 35 108 34 117 42 Q128 34 139 42 C148 34 162 35 168 46 C175 56 173 70 162 79 C153 90 142 95 128 96 C114 95 103 90 94 79 Z" fill="#9a6038" stroke="#482d1c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M93 53 Q71 37 66 47 Q68 66 94 72Z" fill="#9a6038" stroke="#482d1c" stroke-width="4"/>
+    <path d="M163 53 Q185 37 190 47 Q188 66 162 72Z" fill="#9a6038" stroke="#482d1c" stroke-width="4"/>
+    <path d="M77 50 Q83 48 91 57" fill="none" stroke="#d7a47a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M179 50 Q173 48 165 57" fill="none" stroke="#d7a47a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M101 43 Q113 34 128 39 Q143 34 155 43 Q169 57 162 75 Q153 91 128 94 Q103 91 94 75 Q87 57 101 43Z" fill="#b87948" stroke="#482d1c" stroke-width="4"/>
+    <!-- Augen -->
+    <ellipse cx="111" cy="65" rx="4.5" ry="6" fill="#2b211b"/>
+    <ellipse cx="145" cy="65" rx="4.5" ry="6" fill="#2b211b"/>
+    <circle cx="112" cy="63" r="1.5" fill="#fff"/>
+    <circle cx="146" cy="63" r="1.5" fill="#fff"/>
+    <!-- Schnauze -->
+    <ellipse cx="128" cy="81" rx="18" ry="12" fill="#e8c9a6" stroke="#75472d" stroke-width="3"/>
+    <ellipse cx="128" cy="77" rx="8" ry="6" fill="#b92e36" stroke="#70252a" stroke-width="2"/>
+    <path d="M128 83 L128 88 Q122 93 117 88 M128 88 Q134 93 139 88" fill="none" stroke="#593522" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Geweih-Ansätze -->
+    <path d="M105 43 Q99 30 101 21 M151 43 Q157 30 155 21" fill="none" stroke="#75472d" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Linkes und rechtes Geweih: absichtlich in der Node #tail, damit bestehende Animation/JS-Selektoren weiter funktionieren -->
+  <g id="tail" stroke="#75472d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M103 35 C91 28 83 21 81 10 M91 26 L76 25 M84 19 L86 7 M153 35 C165 28 173 21 175 10 M165 26 L180 25 M172 19 L170 7"/>
+    <path d="M101 34 L94 18 M94 18 L83 15 M94 18 L99 7 M155 34 L162 18 M162 18 L173 15 M162 18 L157 7"/>
+    <path d="M103 35 Q98 27 101 21 M153 35 Q158 27 155 21" stroke-width="7"/>
+  </g>
+
+  <!-- Linker Arm -->
+  <g id="arm-left">
+    <path d="M84 107 C73 109 66 117 60 130 L49 149 C44 158 48 167 57 168 C63 169 67 164 72 157 L85 141 C94 136 100 124 98 116 Z" fill="#9a6038" stroke="#482d1c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M51 148 C43 151 42 160 48 166 C53 171 62 169 66 163 L72 154 Q65 148 59 148 Z" fill="#c18a57" stroke="#482d1c" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <!-- Rechter Arm -->
+  <g id="arm-right">
+    <path d="M172 107 C183 109 190 117 196 130 L207 149 C212 158 208 167 199 168 C193 169 189 164 184 157 L171 141 C162 136 156 124 158 116 Z" fill="#9a6038" stroke="#482d1c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M205 148 C213 151 214 160 208 166 C203 171 194 169 190 163 L184 154 Q191 148 197 148 Z" fill="#c18a57" stroke="#482d1c" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>
